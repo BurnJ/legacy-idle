@@ -1,0 +1,44 @@
+[gd_scene load_steps=3 format=3 uid="uid://clocked_summary"]
+
+[ext_resource type="Script" path="res://scripts/ui/locked_summary_row.gd" id="1_locked"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_locked"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.7, 0.7, 0.7, 1)
+
+[node name="LockedSummaryRow" type="Panel"]
+custom_minimum_size = Vector2(0, 50)
+offset_right = 400.0
+offset_bottom = 50.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_locked")
+script = ExtResource("1_locked")
+
+[node name="Content" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="IconLabel" type="Label" parent="Content"]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.5, 0.5, 1)
+theme_override_font_sizes/font_size = 9
+text = "[?]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NameLabel" type="Label" parent="Content"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.5, 0.5, 0.5, 1)
+theme_override_font_sizes/font_size = 11
+text = "???"
+vertical_alignment = 1

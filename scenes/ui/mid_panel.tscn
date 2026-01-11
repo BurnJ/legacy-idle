@@ -1,0 +1,148 @@
+[gd_scene load_steps=3 format=3 uid="uid://dpdv1n51cbwxx"]
+
+[ext_resource type="Script" path="res://scripts/ui/mid_panel.gd" id="1_r7kvp"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_square"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+
+[node name="MidPanel" type="Panel"]
+custom_minimum_size = Vector2(0, 50)
+offset_right = 392.0
+offset_bottom = 50.0
+script = ExtResource("1_r7kvp")
+
+[node name="MidContent" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="LeftSquare" type="Panel" parent="MidContent"]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_square")
+
+[node name="VBox" type="VBoxContainer" parent="MidContent/LeftSquare"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="ChestsTitle" type="Label" parent="MidContent/LeftSquare/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.4, 0.4, 1)
+theme_override_font_sizes/font_size = 9
+text = "Chests"
+horizontal_alignment = 1
+
+[node name="ChestsCount" type="Label" parent="MidContent/LeftSquare/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 11
+text = "READY"
+horizontal_alignment = 1
+
+[node name="ChestButton" type="Button" parent="MidContent/LeftSquare"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
+
+[node name="CenterTimer" type="VBoxContainer" parent="MidContent"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="TimerLabel" type="Label" parent="MidContent/CenterTimer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+theme_override_font_sizes/font_size = 10
+text = "Loop: 0.00s"
+horizontal_alignment = 1
+
+[node name="BarContainer" type="Control" parent="MidContent/CenterTimer"]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TimerBar" type="ProgressBar" parent="MidContent/CenterTimer/BarContainer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+max_value = 100.0
+step = 1.0
+value = 0.0
+show_percentage = false
+
+[node name="TimerButton" type="Button" parent="MidContent/CenterTimer/BarContainer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
+
+[node name="NarrationLabel" type="Label" parent="MidContent/CenterTimer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.4, 0.4, 1)
+theme_override_font_sizes/font_size = 8
+text = "Discover. Engage. Clear. Recover."
+horizontal_alignment = 1
+
+[node name="RightSquare" type="Panel" parent="MidContent"]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_square")
+
+[node name="VBox" type="VBoxContainer" parent="MidContent/RightSquare"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="ShrinesTitle" type="Label" parent="MidContent/RightSquare/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.4, 0.4, 1)
+theme_override_font_sizes/font_size = 9
+text = "Shrines"
+horizontal_alignment = 1
+
+[node name="ShrinesCount" type="Label" parent="MidContent/RightSquare/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 11
+text = "READY"
+horizontal_alignment = 1
+
+[node name="ShrineButton" type="Button" parent="MidContent/RightSquare"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true

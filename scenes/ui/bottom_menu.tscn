@@ -1,0 +1,49 @@
+[gd_scene load_steps=2 format=3 uid="uid://c2ywq2b7jqxvg"]
+
+[ext_resource type="Script" path="res://scripts/ui/bottom_menu.gd" id="1_3g8qx"]
+
+[node name="BottomMenu" type="HBoxContainer"]
+offset_right = 392.0
+offset_bottom = 60.0
+theme_override_constants/separation = 8
+script = ExtResource("1_3g8qx")
+
+[node name="Button1" type="Button" parent="."]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 16
+text = "1"
+
+[node name="Button2" type="Button" parent="."]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 16
+text = "2"
+
+[node name="Button3" type="Button" parent="."]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 16
+text = "3"
+
+[node name="Button4" type="Button" parent="."]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 16
+text = "4"
+
+[node name="Button5" type="Button" parent="."]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 16
+text = "5"

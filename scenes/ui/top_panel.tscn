@@ -1,0 +1,174 @@
+[gd_scene load_steps=3 format=3 uid="uid://cjwktf3yp45mx"]
+
+[ext_resource type="Script" path="res://scripts/ui/top_panel.gd" id="1_6xbmn"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_circle"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+
+[node name="TopPanel" type="Panel"]
+custom_minimum_size = Vector2(0, 76)
+offset_right = 392.0
+offset_bottom = 76.0
+script = ExtResource("1_6xbmn")
+
+[node name="LeftSection" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 8.0
+offset_right = 145.0
+offset_bottom = -8.0
+grow_vertical = 2
+
+[node name="TopGroup" type="VBoxContainer" parent="LeftSection"]
+layout_mode = 1
+anchors_preset = 0
+offset_right = 135.0
+offset_bottom = 36.0
+theme_override_constants/separation = 0
+
+[node name="LabelRow" type="HBoxContainer" parent="LeftSection/TopGroup"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="PotentialLabel" type="Label" parent="LeftSection/TopGroup/LabelRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.45, 0.45, 1)
+theme_override_font_sizes/font_size = 10
+text = "Potential"
+
+[node name="EarnRate" type="Label" parent="LeftSection/TopGroup/LabelRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.55, 0.55, 1)
+theme_override_font_sizes/font_size = 10
+text = "(+0/tick)"
+
+[node name="PotentialValue" type="Label" parent="LeftSection/TopGroup"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "0"
+
+[node name="BottomGroup" type="VBoxContainer" parent="LeftSection"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -20.0
+offset_right = 135.0
+grow_vertical = 0
+theme_override_constants/separation = 2
+
+[node name="Momentum" type="Label" parent="LeftSection/BottomGroup"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.45, 0.45, 1)
+theme_override_font_sizes/font_size = 10
+text = "Momentum 1.0x"
+
+[node name="MomentumTimer" type="ProgressBar" parent="LeftSection/BottomGroup"]
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+max_value = 100.0
+step = 1.0
+show_percentage = false
+
+[node name="RightSection" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -145.0
+offset_top = 8.0
+offset_right = -10.0
+offset_bottom = -8.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="TopGroup" type="VBoxContainer" parent="RightSection"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -135.0
+offset_bottom = 36.0
+grow_horizontal = 0
+theme_override_constants/separation = 0
+
+[node name="LabelRow" type="HBoxContainer" parent="RightSection/TopGroup"]
+layout_mode = 2
+alignment = 2
+theme_override_constants/separation = 4
+
+[node name="ExpEarnRate" type="Label" parent="RightSection/TopGroup/LabelRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.55, 0.55, 1)
+theme_override_font_sizes/font_size = 10
+text = "(+0/tick)"
+
+[node name="ExperienceLabel" type="Label" parent="RightSection/TopGroup/LabelRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.45, 0.45, 1)
+theme_override_font_sizes/font_size = 10
+text = "Experience"
+
+[node name="ExperienceValue" type="Label" parent="RightSection/TopGroup"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "0"
+horizontal_alignment = 2
+
+[node name="BottomGroup" type="VBoxContainer" parent="RightSection"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -135.0
+offset_top = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/separation = 2
+
+[node name="Pressure" type="Label" parent="RightSection/BottomGroup"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.45, 0.45, 1)
+theme_override_font_sizes/font_size = 10
+text = "Pressure 1.0x"
+horizontal_alignment = 2
+
+[node name="PressureTimer" type="ProgressBar" parent="RightSection/BottomGroup"]
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+max_value = 100.0
+step = 1.0
+show_percentage = false
+
+[node name="CenterCircle" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 32.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_circle")
+theme_override_styles/hover = SubResource("StyleBoxFlat_circle")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_circle")
+theme_override_styles/focus = SubResource("StyleBoxFlat_circle")
+text = "0"

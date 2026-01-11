@@ -1,0 +1,387 @@
+========== ATLAS TREE EXPORT ==========
+Generator: normal_packs
+Grid Size: 7 cols x 13 rows
+
+--- NON-BLANK CELLS ---
+[
+	{
+		"col": 0,
+		"id": "node_0_2",
+		"name": "New Node",
+		"node_type": "chest_chance",
+		"row": 2,
+		"type": "NODE",
+		"value": 0.15
+	},
+	{
+		"col": 0,
+		"id": "node_0_7",
+		"name": "New Node",
+		"node_type": "chest_chance",
+		"row": 7,
+		"type": "NODE",
+		"value": 0.15
+	},
+	{
+		"col": 0,
+		"id": "node_0_11",
+		"name": "New Node",
+		"node_type": "chest_chance",
+		"row": 11,
+		"type": "NODE",
+		"value": 0.15
+	},
+	{
+		"col": 1,
+		"id": "node_1_1",
+		"name": "New Node",
+		"node_type": "chest_chance",
+		"row": 1,
+		"type": "NODE",
+		"value": 0.15
+	},
+	{
+		"col": 1,
+		"dirs": [
+			"down",
+			"up",
+			"left"
+		],
+		"row": 2,
+		"type": "CONNECTOR"
+	},
+	{
+		"col": 1,
+		"dirs": [
+			"up",
+			"right"
+		],
+		"row": 3,
+		"type": "CONNECTOR"
+	},
+	{
+		"col": 1,
+		"id": "node_1_6",
+		"name": "New Node",
+		"node_type": "chest_chance",
+		"row": 6,
+		"type": "NODE",
+		"value": 0.15
+	},
+	{
+		"col": 1,
+		"dirs": [
+			"down",
+			"up",
+			"left"
+		],
+		"row": 7,
+		"type": "CONNECTOR"
+	},
+	{
+		"col": 1,
+		"dirs": [
+			"up",
+			"down"
+		],
+		"row": 8,
+		"type": "CONNECTOR"
+	},
+	{
+		"col": 1,
+		"id": "node_1_9",
+		"name": "New Node",
+		"node_type": "chest_chance",
+		"row": 9,
+		"type": "NODE",
+		"value": 0.15
+	},
+	{
+		"col": 1,
+		"dirs": [
+			"up",
+			"down"
+		],
+		"row": 10,
+		"type": "CONNECTOR"
+	},
+	{
+		"col": 1,
+		"dirs": [
+			"left",
+			"up"
+		],
+		"row": 11,
+		"type": "CONNECTOR"
+	},
+	{
+		"col": 2,
+		"dirs": [
+			"right",
+			"left"
+		],
+		"row": 3,
+		"type": "CONNECTOR"
+	},
+	{
+		"col": 2,
+		"dirs": [
+			"right",
+			"left"
+		],
+		"row": 9,
+		"type": "CONNECTOR"
+	},
+	{
+		"col": 3,
+		"id": "end",
+		"is_major": true,
+		"name": "Rare Packs Unlock",
+		"node_type": "unlock_generator",
+		"row": 0,
+		"type": "NODE",
+		"value": "rare_packs"
+	},
+	{
+		"col": 3,
+		"dirs": [
+			"up",
+			"down"
+		],
+		"row": 1,
+		"type": "CONNECTOR"
+	},
+	{
+		"col": 3,
+		"id": "node_3_2",
+		"name": "New Node",
+		"node_type": "chest_chance",
+		"row": 2,
+		"type": "NODE",
+		"value": 0.15
+	},
+	{
+		"col": 3,
+		"dirs": [
+			"up",
+			"down",
+			"left",
+			"right"
+		],
+		"row": 3,
+		"type": "CONNECTOR"
+	},
+	{
+		"col": 3,
+		"id": "node_3_4",
+		"name": "New Node",
+		"node_type": "chest_chance",
+		"row": 4,
+		"type": "NODE",
+		"value": 0.15
+	},
+	{
+		"col": 3,
+		"dirs": [
+			"up",
+			"down"
+		],
+		"row": 5,
+		"type": "CONNECTOR"
+	},
+	{
+		"col": 3,
+		"id": "node_3_6",
+		"name": "New Node",
+		"node_type": "chest_chance",
+		"row": 6,
+		"type": "NODE",
+		"value": 0.15
+	},
+	{
+		"col": 3,
+		"dirs": [
+			"up",
+			"down"
+		],
+		"row": 7,
+		"type": "CONNECTOR"
+	},
+	{
+		"col": 3,
+		"id": "node_3_8",
+		"name": "New Node",
+		"node_type": "chest_chance",
+		"row": 8,
+		"type": "NODE",
+		"value": 0.15
+	},
+	{
+		"col": 3,
+		"dirs": [
+			"up",
+			"down",
+			"left",
+			"right"
+		],
+		"row": 9,
+		"type": "CONNECTOR"
+	},
+	{
+		"col": 3,
+		"id": "node_3_10",
+		"name": "New Node",
+		"node_type": "chest_chance",
+		"row": 10,
+		"type": "NODE",
+		"value": 0.15
+	},
+	{
+		"col": 3,
+		"dirs": [
+			"up",
+			"down"
+		],
+		"row": 11,
+		"type": "CONNECTOR"
+	},
+	{
+		"col": 3,
+		"id": "start",
+		"name": "Normal Packs",
+		"node_type": "root",
+		"row": 12,
+		"type": "NODE"
+	},
+	{
+		"col": 4,
+		"dirs": [
+			"right",
+			"left"
+		],
+		"row": 3,
+		"type": "CONNECTOR"
+	},
+	{
+		"col": 4,
+		"dirs": [
+			"right",
+			"left"
+		],
+		"row": 9,
+		"type": "CONNECTOR"
+	},
+	{
+		"col": 5,
+		"id": "node_5_1",
+		"name": "New Node",
+		"node_type": "chest_chance",
+		"row": 1,
+		"type": "NODE",
+		"value": 0.15
+	},
+	{
+		"col": 5,
+		"dirs": [
+			"up",
+			"down",
+			"right"
+		],
+		"row": 2,
+		"type": "CONNECTOR"
+	},
+	{
+		"col": 5,
+		"dirs": [
+			"left",
+			"up"
+		],
+		"row": 3,
+		"type": "CONNECTOR"
+	},
+	{
+		"col": 5,
+		"id": "node_5_6",
+		"name": "New Node",
+		"node_type": "chest_chance",
+		"row": 6,
+		"type": "NODE",
+		"value": 0.15
+	},
+	{
+		"col": 5,
+		"dirs": [
+			"up",
+			"down",
+			"right"
+		],
+		"row": 7,
+		"type": "CONNECTOR"
+	},
+	{
+		"col": 5,
+		"dirs": [
+			"up",
+			"down"
+		],
+		"row": 8,
+		"type": "CONNECTOR"
+	},
+	{
+		"col": 5,
+		"id": "node_5_9",
+		"name": "New Node",
+		"node_type": "chest_chance",
+		"row": 9,
+		"type": "NODE",
+		"value": 0.15
+	},
+	{
+		"col": 5,
+		"dirs": [
+			"up",
+			"down"
+		],
+		"row": 10,
+		"type": "CONNECTOR"
+	},
+	{
+		"col": 5,
+		"dirs": [
+			"up",
+			"right"
+		],
+		"row": 11,
+		"type": "CONNECTOR"
+	},
+	{
+		"col": 6,
+		"id": "node_6_2",
+		"name": "New Node",
+		"node_type": "chest_chance",
+		"row": 2,
+		"type": "NODE",
+		"value": 0.15
+	},
+	{
+		"col": 6,
+		"id": "node_6_7",
+		"name": "New Node",
+		"node_type": "chest_chance",
+		"row": 7,
+		"type": "NODE",
+		"value": 0.15
+	},
+	{
+		"col": 6,
+		"id": "node_6_11",
+		"name": "New Node",
+		"node_type": "chest_chance",
+		"row": 11,
+		"type": "NODE",
+		"value": 0.15
+	}
+]
+
+--- TOTAL CELLS: 41 ---
+========== END EXPORT ==========

@@ -1,0 +1,109 @@
+[gd_scene load_steps=2 format=3 uid="uid://d3aspect_summary"]
+
+[ext_resource type="Script" path="res://scripts/ui/aspect_summary_row.gd" id="1_aspect_row"]
+
+[node name="AspectSummaryRow" type="Panel"]
+custom_minimum_size = Vector2(0, 42)
+offset_right = 400.0
+offset_bottom = 42.0
+script = ExtResource("1_aspect_row")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Content" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 5
+alignment = 1
+
+[node name="IconLabel" type="Label" parent="MarginContainer/Content"]
+custom_minimum_size = Vector2(24, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 9
+text = "[S]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NameLabel" type="Label" parent="MarginContainer/Content"]
+custom_minimum_size = Vector2(68, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 11
+text = "Spirit"
+vertical_alignment = 1
+clip_text = true
+
+[node name="LevelLabel" type="Label" parent="MarginContainer/Content"]
+custom_minimum_size = Vector2(28, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.3, 0.3, 1)
+theme_override_font_sizes/font_size = 10
+text = "Lv.0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StatLabel" type="Label" parent="MarginContainer/Content"]
+custom_minimum_size = Vector2(42, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 10
+text = "EC:+2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ProgressContainer" type="CenterContainer" parent="MarginContainer/Content"]
+custom_minimum_size = Vector2(46, 0)
+layout_mode = 2
+
+[node name="ProgressBar" type="ProgressBar" parent="MarginContainer/Content/ProgressContainer"]
+custom_minimum_size = Vector2(46, 10)
+layout_mode = 2
+max_value = 1.0
+value = 0.5
+show_percentage = false
+
+[node name="ProgressLabel" type="Label" parent="MarginContainer/Content"]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.4, 0.4, 1)
+theme_override_font_sizes/font_size = 9
+text = "0/20"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MinusButton" type="Button" parent="MarginContainer/Content"]
+custom_minimum_size = Vector2(22, 30)
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "-"
+
+[node name="AllocationLabel" type="Label" parent="MarginContainer/Content"]
+custom_minimum_size = Vector2(18, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 10
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlusButton" type="Button" parent="MarginContainer/Content"]
+custom_minimum_size = Vector2(22, 30)
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "+"
+
+[node name="MaxButton" type="Button" parent="MarginContainer/Content"]
+custom_minimum_size = Vector2(36, 30)
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "MAX"

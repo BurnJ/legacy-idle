@@ -1,0 +1,135 @@
+[gd_scene load_steps=3 format=3 uid="uid://dability_detail"]
+
+[ext_resource type="Script" path="res://scripts/ui/ability_detail_panel.gd" id="1_detail"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_detail"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 0
+corner_radius_top_right = 0
+corner_radius_bottom_right = 0
+corner_radius_bottom_left = 0
+
+[node name="AbilityDetailPanel" type="PanelContainer"]
+custom_minimum_size = Vector2(0, 150)
+offset_right = 400.0
+offset_bottom = 150.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_detail")
+script = ExtResource("1_detail")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TitleLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 14
+text = "UNARMED STRIKE"
+horizontal_alignment = 1
+
+[node name="StatsLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+theme_override_font_sizes/font_size = 10
+text = "Level: 0 || Base Damage: 5 || Attack Speed: 1.5/sec || DPS: 7.5 || Energy Drain: 5/sec"
+autowrap_mode = 3
+
+[node name="ProgressionContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="ProgressBar" type="ProgressBar" parent="MarginContainer/VBoxContainer/ProgressionContainer"]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+max_value = 1.0
+value = 0.5
+show_percentage = false
+
+[node name="InfoRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ProgressionContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ProgressInfoLabel" type="Label" parent="MarginContainer/VBoxContainer/ProgressionContainer/InfoRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.4, 0.4, 0.4, 1)
+theme_override_font_sizes/font_size = 10
+text = "Progress: 0/20"
+
+[node name="GeneratingLabel" type="Label" parent="MarginContainer/VBoxContainer/ProgressionContainer/InfoRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 10
+text = "Generating: +5/sec"
+horizontal_alignment = 2
+
+[node name="AllocationRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ProgressionContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="AllocatedLabel" type="Label" parent="MarginContainer/VBoxContainer/ProgressionContainer/AllocationRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.3, 0.3, 0.3, 1)
+theme_override_font_sizes/font_size = 10
+text = "Allocated: 5 Potential"
+
+[node name="RefundButton" type="Button" parent="MarginContainer/VBoxContainer/ProgressionContainer/AllocationRow"]
+custom_minimum_size = Vector2(90, 24)
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "REFUND ALL"
+
+[node name="AutoCastContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/AutoCastContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+theme_override_font_sizes/font_size = 10
+text = "Auto-Cast:"
+vertical_alignment = 1
+
+[node name="AutoCastToggle" type="CheckButton" parent="MarginContainer/VBoxContainer/AutoCastContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+
+[node name="Spacer3" type="Control" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ButtonsContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="TechniquesButton" type="Button" parent="MarginContainer/VBoxContainer/ButtonsContainer"]
+custom_minimum_size = Vector2(90, 28)
+layout_mode = 2
+disabled = true
+theme_override_colors/font_color = Color(0.5, 0.5, 0.5, 1)
+theme_override_font_sizes/font_size = 9
+text = "TECHNIQUES"
+
+[node name="MasteryButton" type="Button" parent="MarginContainer/VBoxContainer/ButtonsContainer"]
+custom_minimum_size = Vector2(90, 28)
+layout_mode = 2
+disabled = true
+theme_override_colors/font_color = Color(0.5, 0.5, 0.5, 1)
+theme_override_font_sizes/font_size = 9
+text = "MASTERY"

@@ -1,0 +1,321 @@
+[gd_scene load_steps=11 format=3 uid="uid://chf5u5xv2pukx"]
+
+[ext_resource type="PackedScene" uid="uid://cjwktf3yp45mx" path="res://scenes/ui/top_panel.tscn" id="1_ixvbq"]
+[ext_resource type="Theme" uid="uid://bxf2r3tp8h6vw" path="res://themes/game_theme.tres" id="1_theme"]
+[ext_resource type="PackedScene" uid="uid://dpdv1n51cbwxx" path="res://scenes/ui/mid_panel.tscn" id="2_7kd5x"]
+[ext_resource type="PackedScene" uid="uid://c2ywq2b7jqxvg" path="res://scenes/ui/bottom_menu.tscn" id="3_pnxc8"]
+[ext_resource type="Script" uid="uid://dkg60uuvcbm6b" path="res://scripts/game_manager.gd" id="4_0h3tq"]
+[ext_resource type="Script" uid="uid://dxhtdxbljjmgy" path="res://scripts/ui/generator_g1.gd" id="5_g1script"]
+[ext_resource type="PackedScene" uid="uid://b5xqr2tp8h6vy" path="res://scenes/ui/variables_panel.tscn" id="6_vars"]
+[ext_resource type="Script" uid="uid://djma5nxa3jac7" path="res://scripts/ui/task_list_panel.gd" id="7_tasklist"]
+[ext_resource type="PackedScene" path="res://scenes/ui/menu3_vertical_progression.tscn" id="8_menu3"]
+[ext_resource type="PackedScene" path="res://scenes/ui/atlas_tree_screen.tscn" id="9_atlas"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 14
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TopPanel" parent="MarginContainer/VBoxContainer" instance=ExtResource("1_ixvbq")]
+layout_mode = 2
+
+[node name="MidPanel" parent="MarginContainer/VBoxContainer" instance=ExtResource("2_7kd5x")]
+layout_mode = 2
+
+[node name="ContentContainer" type="Control" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Menu1_Generators" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ContentContainer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 6
+
+[node name="GeneratorPanels" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ContentContainer/Menu1_Generators"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+
+[node name="G1" type="Panel" parent="MarginContainer/VBoxContainer/ContentContainer/Menu1_Generators/GeneratorPanels"]
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("5_g1script")
+
+[node name="Content" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ContentContainer/Menu1_Generators/GeneratorPanels/G1"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="Header" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ContentContainer/Menu1_Generators/GeneratorPanels/G1/Content"]
+layout_mode = 2
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="MarginContainer/VBoxContainer/ContentContainer/Menu1_Generators/GeneratorPanels/G1/Content/Header"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+theme_override_font_sizes/font_size = 12
+text = "NORMAL PACKS"
+horizontal_alignment = 1
+
+[node name="StatsLine" type="Label" parent="MarginContainer/VBoxContainer/ContentContainer/Menu1_Generators/GeneratorPanels/G1/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.4, 0.4, 1)
+theme_override_font_sizes/font_size = 10
+text = "Pack Size: 3 | Health: 50"
+horizontal_alignment = 1
+
+[node name="DifficultyLine" type="Label" parent="MarginContainer/VBoxContainer/ContentContainer/Menu1_Generators/GeneratorPanels/G1/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.4, 0.4, 1)
+theme_override_font_sizes/font_size = 10
+text = "Difficulty: 1.0x | Reward: 1.0x"
+horizontal_alignment = 1
+
+[node name="RewardLine" type="Label" parent="MarginContainer/VBoxContainer/ContentContainer/Menu1_Generators/GeneratorPanels/G1/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 11
+text = "Enemies release 1 Potential per Loop"
+horizontal_alignment = 1
+
+[node name="G2" type="Panel" parent="MarginContainer/VBoxContainer/ContentContainer/Menu1_Generators/GeneratorPanels"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ContentContainer/Menu1_Generators/GeneratorPanels/G2"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -12.0
+offset_top = -11.5
+offset_right = 12.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.6, 0.6, 0.6, 1)
+theme_override_font_sizes/font_size = 14
+text = "G2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="G3" type="Panel" parent="MarginContainer/VBoxContainer/ContentContainer/Menu1_Generators/GeneratorPanels"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ContentContainer/Menu1_Generators/GeneratorPanels/G3"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -12.0
+offset_top = -11.5
+offset_right = 12.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.6, 0.6, 0.6, 1)
+theme_override_font_sizes/font_size = 14
+text = "G3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="G4" type="Panel" parent="MarginContainer/VBoxContainer/ContentContainer/Menu1_Generators/GeneratorPanels"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ContentContainer/Menu1_Generators/GeneratorPanels/G4"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -12.0
+offset_top = -11.5
+offset_right = 12.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.6, 0.6, 0.6, 1)
+theme_override_font_sizes/font_size = 14
+text = "G4"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="G5" type="Panel" parent="MarginContainer/VBoxContainer/ContentContainer/Menu1_Generators/GeneratorPanels"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ContentContainer/Menu1_Generators/GeneratorPanels/G5"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -12.0
+offset_top = -11.5
+offset_right = 12.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.6, 0.6, 0.6, 1)
+theme_override_font_sizes/font_size = 14
+text = "G5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Menu2_Tasks" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ContentContainer"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 6
+script = ExtResource("7_tasklist")
+
+[node name="TasksLabel" type="Label" parent="MarginContainer/VBoxContainer/ContentContainer/Menu2_Tasks"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.3, 0.3, 1)
+theme_override_font_sizes/font_size = 14
+text = "TASKS"
+horizontal_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer/ContentContainer/Menu2_Tasks"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TaskList" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ContentContainer/Menu2_Tasks/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="Menu3_Empty" parent="MarginContainer/VBoxContainer/ContentContainer" instance=ExtResource("8_menu3")]
+visible = false
+layout_mode = 1
+
+[node name="Menu4_Empty" type="Control" parent="MarginContainer/VBoxContainer/ContentContainer"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ContentContainer/Menu4_Empty"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -11.5
+offset_right = 50.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.5, 0.5, 0.5, 1)
+theme_override_font_sizes/font_size = 12
+text = "Menu 4 - Empty"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Menu5_Systems" type="Control" parent="MarginContainer/VBoxContainer/ContentContainer"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SystemsPanel" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ContentContainer/Menu5_Systems"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -60.0
+offset_top = -40.0
+offset_right = 60.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+
+[node name="ResetButton" type="Button" parent="MarginContainer/VBoxContainer/ContentContainer/Menu5_Systems/SystemsPanel"]
+custom_minimum_size = Vector2(120, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 12
+text = "Reset Game"
+
+[node name="StatsButton" type="Button" parent="MarginContainer/VBoxContainer/ContentContainer/Menu5_Systems/SystemsPanel"]
+custom_minimum_size = Vector2(120, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 12
+text = "Stats"
+
+[node name="BottomMenu" parent="MarginContainer/VBoxContainer" instance=ExtResource("3_pnxc8")]
+layout_mode = 2
+
+[node name="GameManager" type="Node" parent="MarginContainer/VBoxContainer"]
+script = ExtResource("4_0h3tq")
+
+[node name="AutosaveTimer" type="Timer" parent="MarginContainer/VBoxContainer/GameManager"]
+
+[node name="VariablesPanel" parent="." instance=ExtResource("6_vars")]
+visible = false
+layout_mode = 1
+
+[node name="AtlasTreeScreen" parent="." instance=ExtResource("9_atlas")]
+visible = false
+layout_mode = 1

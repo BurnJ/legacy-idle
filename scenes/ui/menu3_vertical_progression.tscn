@@ -1,0 +1,100 @@
+[gd_scene load_steps=4 format=3 uid="uid://cmenu3_talents"]
+
+[ext_resource type="Script" path="res://scripts/ui/menu3_vertical_progression.gd" id="1_menu3"]
+[ext_resource type="PackedScene" uid="uid://dability_detail" path="res://scenes/ui/ability_detail_panel.tscn" id="2_detail"]
+[ext_resource type="PackedScene" uid="uid://daspect_detail" path="res://scenes/ui/aspect_detail_panel.tscn" id="3_aspect_detail"]
+
+[node name="Menu3_VerticalProgression" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu3")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="CategoryTitle" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+theme_override_font_sizes/font_size = 14
+text = "ABILITIES"
+horizontal_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="SummaryList" type="VBoxContainer" parent="VBoxContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="AbilityDetailPanel" parent="VBoxContainer" instance=ExtResource("2_detail")]
+visible = false
+layout_mode = 2
+
+[node name="AspectDetailPanel" parent="VBoxContainer" instance=ExtResource("3_aspect_detail")]
+visible = false
+layout_mode = 2
+
+[node name="EmptyDetail" type="Label" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.5, 0.5, 1)
+theme_override_font_sizes/font_size = 11
+text = "Select a talent to view details"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CategorySubMenu" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="AbilitiesButton" type="Button" parent="VBoxContainer/CategorySubMenu"]
+custom_minimum_size = Vector2(70, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 9
+disabled = true
+text = "ABILITIES"
+
+[node name="AspectsButton" type="Button" parent="VBoxContainer/CategorySubMenu"]
+custom_minimum_size = Vector2(70, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 9
+text = "ASPECTS"
+
+[node name="Locked1Button" type="Button" parent="VBoxContainer/CategorySubMenu"]
+custom_minimum_size = Vector2(70, 30)
+layout_mode = 2
+disabled = true
+theme_override_colors/font_color = Color(0.5, 0.5, 0.5, 1)
+theme_override_font_sizes/font_size = 9
+text = "???"
+
+[node name="Locked2Button" type="Button" parent="VBoxContainer/CategorySubMenu"]
+custom_minimum_size = Vector2(70, 30)
+layout_mode = 2
+disabled = true
+theme_override_colors/font_color = Color(0.5, 0.5, 0.5, 1)
+theme_override_font_sizes/font_size = 9
+text = "???"
+
+[node name="Locked3Button" type="Button" parent="VBoxContainer/CategorySubMenu"]
+custom_minimum_size = Vector2(70, 30)
+layout_mode = 2
+disabled = true
+theme_override_colors/font_color = Color(0.5, 0.5, 0.5, 1)
+theme_override_font_sizes/font_size = 9
+text = "???"
