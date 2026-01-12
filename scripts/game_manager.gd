@@ -29,6 +29,7 @@ var loop_duration: float = 10.0  # Calculated from formula
 @onready var menu5_systems = $"../ContentContainer/Menu5_Systems"
 @onready var variables_panel = $"../../../VariablesPanel"
 @onready var atlas_tree_screen = $"../../../AtlasTreeScreen"
+@onready var gold_shop_panel = $"../../../GoldShopPanel"
 @onready var autosave_timer = $AutosaveTimer
 
 # Current menu
@@ -46,8 +47,33 @@ func _ready() -> void:
 		var ability_mgr = get_node("/root/AbilityManager")
 		dps_raw = ability_mgr.get_total_dps()
 
+	# Connect to EnergyManager changes so loop duration updates when energy stats change
+	if has_node("/root/EnergyManager"):
+		var energy_mgr = get_node("/root/EnergyManager")
+		# energy_mgr emits energy_stats_changed when bonuses or regen/capacity change
+		var cb = Callable(self, "_on_energy_stats_changed")
+		if not energy_mgr.is_connected("energy_stats_changed", cb):
+			energy_mgr.connect("energy_stats_changed", cb)
+
+	# Connect to GeneratorManager so potential_per_tick updates when rewards change
+	if has_node("/root/GeneratorManager"):
+		var gen_mgr = get_node("/root/GeneratorManager")
+		var gcb = Callable(self, "_on_generator_stats_changed")
+		if not gen_mgr.is_connected("generator_stats_changed", gcb):
+			gen_mgr.connect("generator_stats_changed", gcb)
+
+	# Connect to SurvivabilityManager changes so loop duration updates when survivability stats change
+	if has_node("/root/SurvivabilityManager"):
+		var surv_mgr = get_node("/root/SurvivabilityManager")
+		var scb = Callable(self, "_on_survivability_changed")
+		if not surv_mgr.is_connected("survivability_changed", scb):
+			surv_mgr.connect("survivability_changed", scb)
+
 	recalculate_loop_duration()
 	update_ui()
+
+	# Initialize potential_per_tick from generator stats (ensure UI reflects current reward)
+	_on_generator_stats_changed("normal_packs")
 
 	# Setup autosave timer
 	autosave_timer.wait_time = 5.0
@@ -73,6 +99,14 @@ func _ready() -> void:
 		if stats_btn:
 			stats_btn.pressed.connect(open_variables_panel)
 
+		var shop_btn = menu5_systems.get_node_or_null("SystemsPanel/ShopButton")
+		if shop_btn:
+			shop_btn.pressed.connect(open_gold_shop)
+
+	# Connect gold shop panel back button
+	if gold_shop_panel:
+		gold_shop_panel.back_pressed.connect(_on_gold_shop_back_pressed)
+
 	# Connect atlas tree screen back button
 	if atlas_tree_screen:
 		atlas_tree_screen.back_pressed.connect(_on_atlas_tree_back_pressed)
@@ -94,6 +128,16 @@ func _on_menu_button_pressed(button_id: int) -> void:
 		switch_to_menu(4)
 	elif button_id == 5:
 		switch_to_menu(5)
+
+func _on_energy_stats_changed() -> void:
+	# Energy stat changes (capacity/regen) can affect T_recovery and loop duration
+	recalculate_loop_duration()
+	update_ui()
+
+func _on_survivability_changed() -> void:
+	# Survivability stat changes (health/armor/regen) can affect death_drag and loop duration
+	recalculate_loop_duration()
+	update_ui()
 
 func switch_to_menu(menu_id: int) -> void:
 	current_menu = menu_id
@@ -144,6 +188,43 @@ func open_variables_panel() -> void:
 		var vars_data = get_all_variables()
 		variables_panel.show_variables(vars_data)
 
+func open_gold_shop() -> void:
+	if gold_shop_panel:
+		# Hide main UI
+		if top_panel:
+			top_panel.visible = false
+		if mid_panel:
+			mid_panel.visible = false
+		if bottom_menu:
+			bottom_menu.visible = false
+
+		# Hide all menus
+		if menu1_generators:
+			menu1_generators.visible = false
+		if menu2_tasks:
+			menu2_tasks.visible = false
+		if menu3_empty:
+			menu3_empty.visible = false
+		if menu4_empty:
+			menu4_empty.visible = false
+		if menu5_systems:
+			menu5_systems.visible = false
+
+		# Show gold shop
+		gold_shop_panel.show_shop()
+
+func _on_gold_shop_back_pressed() -> void:
+	# Restore main UI
+	if top_panel:
+		top_panel.visible = true
+	if mid_panel:
+		mid_panel.visible = true
+	if bottom_menu:
+		bottom_menu.visible = true
+
+	# Return to systems menu (Menu 5)
+	switch_to_menu(5)
+
 func _on_g1_gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		var mouse_event = event as InputEventMouseButton
@@ -187,6 +268,22 @@ func _on_atlas_tree_back_pressed() -> void:
 	# Return to generators menu (Menu 1)
 	switch_to_menu(1)
 
+
+func _on_generator_stats_changed(generator_id: String) -> void:
+	# Update potential_per_tick when generator rewards change (we only use normal_packs for Phase 0)
+	if generator_id != "normal_packs":
+		return
+
+	var rho = 1.0
+	if GeneratorManager:
+		rho = GeneratorManager.get_reward_multiplier("normal_packs")
+	# Potential per loop = base P_BASE * rho
+	potential_per_tick = LoopSystem.calc_potential_reward(rho)
+
+	# Update UI and tasks
+	recalculate_loop_duration()
+	update_ui()
+
 func get_all_variables() -> Dictionary:
 	# Get energy stats from EnergyManager
 	var energy_capacity = 30.0
@@ -198,6 +295,21 @@ func get_all_variables() -> Dictionary:
 		energy_capacity = energy_mgr.get_max_capacity()
 		energy_regen = energy_mgr.get_regen_rate()
 		energy_drain = energy_mgr.get_total_drain()
+
+	# Get survivability stats from SurvivabilityManager
+	var survivability_breakdown = {}
+	if has_node("/root/SurvivabilityManager"):
+		var surv_mgr = get_node("/root/SurvivabilityManager")
+		# Calculate base_t_clear for breakdown (need generator stats)
+		var hp_base = 40.0
+		var n_enemies = 3
+		var omega = 1.0
+		if GeneratorManager:
+			hp_base = GeneratorManager.get_hp_base("normal_packs")
+			n_enemies = GeneratorManager.get_pack_size("normal_packs")
+			omega = GeneratorManager.get_omega("normal_packs")
+		var base_t_clear = (hp_base * n_enemies * omega) / dps_raw if dps_raw > 0 else 0.0
+		survivability_breakdown = surv_mgr.get_death_drag_breakdown(base_t_clear)
 
 	# Get generator stats from GeneratorManager
 	var g1_hp_base = 40.0
@@ -249,7 +361,10 @@ func get_all_variables() -> Dictionary:
 		"potential_per_tick": potential_per_tick,
 		
 		# Juicers
-		"total_juicers": JuicerManager.get_juicers() if JuicerManager else 0
+		"total_juicers": JuicerManager.get_juicers() if JuicerManager else 0,
+
+		# Survivability
+		"survivability": survivability_breakdown
 	}
 
 func full_reset() -> void:
@@ -283,6 +398,11 @@ func full_reset() -> void:
 		var aspect_mgr = get_node("/root/AspectManager")
 		aspect_mgr.reset_all()
 
+	# Reset SurvivabilityManager
+	if has_node("/root/SurvivabilityManager"):
+		var surv_mgr = get_node("/root/SurvivabilityManager")
+		surv_mgr.reset_all()
+
 	# Reset JuicerManager
 	if JuicerManager:
 		JuicerManager.reset_all()
@@ -302,7 +422,8 @@ func full_reset() -> void:
 	update_ui()
 
 func recalculate_loop_duration() -> void:
-	# T_tick = T_traverse + T_engage + T_clear + T_recovery
+	# T_tick = T_traverse + T_engage + T_clear
+	# where: T_clear = Base_T_clear + T_Drag
 	# Using Generator 1 (Normal Packs) values from GeneratorManager
 	var hp_base = 40.0
 	var n_enemies = 3
@@ -407,19 +528,13 @@ func update_ui() -> void:
 		var hp_base = 40.0
 		var n_enemies = 3
 		var omega = 1.0
-		
+
 		if GeneratorManager:
 			hp_base = GeneratorManager.get_hp_base("normal_packs")
 			n_enemies = GeneratorManager.get_pack_size("normal_packs")
 			omega = GeneratorManager.get_omega("normal_packs")
-		
-		var t_clear_val = LoopSystem.calc_clear_time(hp_base, n_enemies, omega, dps_raw)
-		var breakdown = {
-			"t_traverse": LoopSystem.calc_traverse_time(),
-			"t_engage": LoopSystem.calc_engage_time(),
-			"t_clear": t_clear_val,
-			"t_recovery": LoopSystem.calc_recovery_time(t_clear_val)
-		}
+
+		var breakdown = LoopSystem.get_tick_breakdown(hp_base, n_enemies, omega, dps_raw)
 		mid_panel.update_loop_time(loop_duration, breakdown)
 
 func save_game() -> void:

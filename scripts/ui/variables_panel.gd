@@ -52,16 +52,67 @@ func update_variables(game_state: Dictionary) -> void:
 	add_variable("Energy Capacity", energy_capacity)
 	add_variable("Energy Regen", "%.2f/sec" % energy_regen)
 	add_variable("Energy Drain (Active Abilities)", "%.2f/sec" % energy_drain)
-	# "is_sustained" checks instantaneous rates (regen >= drain). This
-	# can be false (DEFICIT) while a single pack/clear is covered by the
-	# energy buffer (capacity + regen during clear), making T_recovery = 0.
 	var is_sustained = energy_regen >= energy_drain
-	add_variable("Status (instant)", "SUSTAINED" if is_sustained else "DEFICIT")
-	# We'll additionally show whether the current loop clear is covered by
-	# the capacity buffer below when calculating T_recovery.
+	add_variable("Status", "SUSTAINED" if is_sustained else "DEFICIT")
 	if not is_sustained:
 		var net_drain = energy_drain - energy_regen
 		add_variable("Net Drain", "%.2f/sec" % net_drain)
+
+	# Death Drag Breakdown - extract survivability data
+	var surv = game_state.get("survivability", {})
+	var enemy_dps = surv.get("enemy_dps", 0.0)
+	var armor_protection = surv.get("armor_protection", 0.0)
+	var armor_absorption = surv.get("armor_absorption", 0.7)
+	var incoming_dps = surv.get("incoming_dps", 0.0)
+	var health_regen = surv.get("health_regen", 0.0)
+	var net_damage_rate = surv.get("net_damage_rate", 0.0)
+	var max_health = surv.get("max_health", 100.0)
+	var time_until_death = surv.get("time_until_death", INF)
+	var deaths_per_loop = surv.get("deaths_per_loop", 0.0)
+	var death_drag = surv.get("death_drag", 0.0)
+	var surv_is_sustained = surv.get("is_sustained", false)
+	var surv_is_dying = surv.get("is_dying", false)
+
+	# Calculate armor math for display
+	var protected_portion = minf(enemy_dps, armor_protection)
+	var after_absorb = protected_portion * (1.0 - armor_absorption)
+	var unprotected_portion = maxf(0.0, enemy_dps - armor_protection)
+
+	# DAMAGE INTAKE
+	add_section_header("DAMAGE INTAKE")
+	add_variable("Enemy DPS", "%.1f/sec" % enemy_dps)
+
+	# ARMOR
+	add_section_header("ARMOR")
+	add_variable("Protection", "%.1f" % armor_protection)
+	add_variable("Absorption", "%.0f%%" % (armor_absorption * 100))
+	add_variable("  Protected", "%.1f → %.1f after absorb" % [protected_portion, after_absorb])
+	add_variable("  Unprotected", "%.1f" % unprotected_portion)
+	add_variable("After Armor DPS", "%.1f/sec" % incoming_dps)
+
+	# SURVIVABILITY
+	add_section_header("SURVIVABILITY")
+	add_variable("Health Regen", "%.1f/sec" % health_regen)
+	add_variable("Net Damage", "%.1f/sec" % net_damage_rate)
+	add_variable("Max Health", "%.1f" % max_health)
+	if time_until_death == INF:
+		add_variable("Time to Death", "∞")
+	else:
+		add_variable("Time to Death", "%.1fs" % time_until_death)
+
+	# LOOP IMPACT
+	add_section_header("LOOP IMPACT")
+	# Need base_t_clear - calculate it here for reference
+	var ref_base_t_clear = (hp_base * n_enemies * omega) / dps if dps > 0 else 0.0
+	add_variable("Base Clear Time", "%.1fs" % ref_base_t_clear)
+	add_variable("Deaths per Loop", "%.1f" % deaths_per_loop)
+	add_variable("Death Drag", "+%.1fs" % death_drag)
+	if surv_is_sustained:
+		add_variable("Status", "SUSTAINED")
+	elif surv_is_dying:
+		add_variable("Status", "DYING")
+	else:
+		add_variable("Status", "SURVIVING")
 
 	# Loop System Constants
 	add_section_header("LOOP SYSTEM CONSTANTS")
@@ -70,44 +121,66 @@ func update_variables(game_state: Dictionary) -> void:
 	add_variable("T_windup (Windup Time)", t_windup)
 	add_variable("P_base (Base Potential)", p_base)
 
-	# Loop Tick Formula
+	# Loop Tick Formula (3 Phases)
 	add_section_header("LOOP TICK FORMULA")
-	add_formula_header("T_tick = T_traverse + T_engage + T_clear + T_recovery")
+	add_formula_header("T_tick = T_traverse + T_engage + T_clear")
+	add_formula_header("where: T_clear = Base_T_clear + T_Drag")
 
 	var t_traverse = d_inter / v_base
 	var t_engage = t_windup
-	var t_clear = (hp_base * n_enemies * omega) / dps if dps > 0 else 0.0
+	var base_t_clear = (hp_base * n_enemies * omega) / dps if dps > 0 else 0.0
 
-	# Calculate T_recovery dynamically
-	var t_recovery = 0.0
-	if energy_regen >= energy_drain:
-		t_recovery = 0.0
-	else:
-		var energy_available = energy_capacity + (energy_regen * t_clear)
-		var energy_needed = energy_drain * t_clear
-		if energy_available >= energy_needed:
-			t_recovery = 0.0
-		else:
-			var deficit = energy_needed - energy_available
-			t_recovery = deficit / energy_regen if energy_regen > 0 else 0.0
+	# Calculate T_Drag (Energy contribution)
+	var energy_drag = 0.0
+	var sustain_duration = INF
+	var starved_time = 0.0
+	var net_rate = energy_drain - energy_regen
+
+	if energy_regen < energy_drain and net_rate > 0:
+		sustain_duration = energy_capacity / net_rate
+		if sustain_duration < base_t_clear:
+			starved_time = base_t_clear - sustain_duration
+			energy_drag = starved_time * (net_rate / energy_regen) if energy_regen > 0 else 0.0
+
+	# Note: t_clear calculated at bottom after Death_Drag section
 
 	add_formula_line("T_traverse", "D_inter / V_base", "%.1f / %.1f" % [d_inter, v_base], t_traverse)
 	add_formula_line("T_engage", "T_windup", "%.1f" % t_windup, t_engage)
-	add_formula_line("T_clear", "(HP × N × Ω) / DPS", "(%.0f × %d × %.1f) / %.1f" % [hp_base, n_enemies, omega, dps], t_clear)
+	add_formula_line("Base_T_clear", "(HP × N × Ω) / DPS", "(%.0f × %d × %.1f) / %.1f" % [hp_base, n_enemies, omega, dps], base_t_clear)
 
-	# Show T_recovery breakdown
-	add_formula_header("T_recovery = Energy_Deficit / Energy_Regen")
-	var energy_available = energy_capacity + (energy_regen * t_clear)
-	var energy_needed = energy_drain * t_clear
-	add_variable("  Energy Available", "%.1f + (%.2f × %.1fs) = %.1f" % [energy_capacity, energy_regen, t_clear, energy_available])
-	add_variable("  Energy Needed", "%.2f × %.1fs = %.1f" % [energy_drain, t_clear, energy_needed])
-	if energy_available >= energy_needed:
-		add_variable("  Energy Deficit", "0 (Sustained!)")
-		add_formula_line("T_recovery", "0 (no deficit)", "", 0.0)
+	# Show T_Drag breakdown
+	add_section_header("T_DRAG (Combat Inefficiencies)")
+	add_formula_header("T_Drag = Energy_Drag + Death_Drag")
+	add_variable("  Optimization Goal", "Reduce T_Drag → 0")
+
+	# Energy Drag breakdown
+	add_formula_header("Energy_Drag Calculation:")
+	add_variable("  Net Rate", "%.2f - %.2f = %.2f/s" % [energy_drain, energy_regen, net_rate])
+	if energy_regen >= energy_drain:
+		add_variable("  Status", "SUSTAINED (no drag)")
+		add_formula_line("Energy_Drag", "0 (sustained)", "", 0.0)
 	else:
-		var deficit = energy_needed - energy_available
-		add_variable("  Energy Deficit", "%.1f" % deficit)
-		add_formula_line("T_recovery", "%.1f / %.2f" % [deficit, energy_regen], "", t_recovery)
+		add_variable("  Sustain Duration", "%.1f / %.2f = %.2fs" % [energy_capacity, net_rate, sustain_duration])
+		if sustain_duration >= base_t_clear:
+			add_variable("  Status", "Capacity covers clear (no drag)")
+			add_formula_line("Energy_Drag", "0 (capacity sufficient)", "", 0.0)
+		else:
+			add_variable("  Starved Time", "%.2f - %.2f = %.2fs" % [base_t_clear, sustain_duration, starved_time])
+			add_variable("  Status", "ENERGY STARVED during combat")
+			add_formula_line("Energy_Drag", "%.2f × (%.2f / %.2f)" % [starved_time, net_rate, energy_regen], "", energy_drag)
+
+	# Death Drag breakdown (details in LOOP IMPACT section above)
+	add_formula_header("Death_Drag Calculation:")
+	if surv_is_sustained or not surv_is_dying:
+		var status_text = "sustained" if surv_is_sustained else "surviving"
+		add_formula_line("Death_Drag", "0 (%s)" % status_text, "", 0.0)
+	else:
+		add_formula_line("Death_Drag", "Deaths × T_respawn", "%.1f × 5.0" % deaths_per_loop, death_drag)
+
+	var total_t_drag = energy_drag + death_drag
+	add_formula_line("T_Drag (total)", "Energy + Death", "%.2f + %.2f" % [energy_drag, death_drag], total_t_drag)
+	var actual_t_clear = base_t_clear + total_t_drag
+	add_formula_line("T_clear", "Base + T_Drag", "%.2f + %.2f" % [base_t_clear, total_t_drag], actual_t_clear)
 
 	add_formula_result("T_tick", loop_duration)
 

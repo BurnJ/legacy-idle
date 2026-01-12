@@ -16,32 +16,23 @@ func _process(delta: float) -> void:
 	_tick_progress(delta)
 
 func _initialize_abilities() -> void:
-	# Create Unarmed Strike (starter ability)
-	var unarmed_strike = Ability.new()
-	unarmed_strike.id = "unarmed_strike"
-	unarmed_strike.name = "Unarmed Strike"
-	unarmed_strike.icon = "[A1]"
-	unarmed_strike.level = 0
-	unarmed_strike.max_level = 100
-	unarmed_strike.base_damage = 5.0
-	unarmed_strike.attack_speed = 1.2
-	unarmed_strike.energy_drain = 5.0
-	unarmed_strike.is_unlocked = true
-	unarmed_strike.is_auto_cast_enabled = true
+	# Create Basic Strike (starter ability)
+	var basic_strike = Ability.new()
+	basic_strike.id = "basic_strike"
+	basic_strike.name = "Basic Strike"
+	basic_strike.icon = ""
+	basic_strike.level = 0
+	basic_strike.max_level = 100
+	basic_strike.base_damage = 5.0
+	basic_strike.attack_speed = 1.2
+	basic_strike.energy_drain = 5.0
+	basic_strike.is_unlocked = true
+	basic_strike.is_auto_cast_enabled = true
 
-	abilities[unarmed_strike.id] = unarmed_strike
-	ability_order.append(unarmed_strike.id)
+	abilities[basic_strike.id] = basic_strike
+	ability_order.append(basic_strike.id)
 
-	# Placeholder locked abilities
-	for i in range(2, 4):
-		var locked_ability = Ability.new()
-		locked_ability.id = "locked_%d" % i
-		locked_ability.name = "???"
-		locked_ability.icon = "[?]"
-		locked_ability.is_unlocked = false
-
-		abilities[locked_ability.id] = locked_ability
-		ability_order.append(locked_ability.id)
+	# Future abilities will be added here as designed
 
 func _tick_progress(delta: float) -> void:
 	"""Generate progress for all abilities based on their allocations."""

@@ -52,6 +52,8 @@ const CELL_SIZE = 60  # Square cells
 enum CellType { BLANK, CONNECTOR, NODE }
 
 # Atlas tree data - Normal Packs tree (grid-based)
+# Design: Center path = Burden nodes only (required to progress)
+#         Branch paths = Chest/Shrine bonuses only (optional rewards)
 # Returns 2D array [col][row] where each cell is { type, data }
 static func generate_normal_packs_grid() -> Array:
 	# Initialize grid with blanks
@@ -62,63 +64,98 @@ static func generate_normal_packs_grid() -> Array:
 			column.append({"type": CellType.BLANK})
 		grid.append(column)
 
-	# === USER-DESIGNED TREE LAYOUT ===
-	# Exact layout from exported JSON
+	# === BURDEN PATH DESIGN ===
+	# Center column (3) = ONLY burden nodes (HP, Pack Size)
+	# Branches = ONLY Chest and Shrine bonuses
+	# Must travel the burden path to reach next generator
+	# Note: Omega scaling reserved for later generators to justify higher rewards
 
-	# Column 0 - Left edge nodes
-	grid[0][2] = {"type": CellType.NODE, "id": "node_0_2", "name": "Chest Bonus", "node_type": "chest_chance", "value": 0.15, "is_unlocked": false, "is_visible": false}
-	grid[0][7] = {"type": CellType.NODE, "id": "node_0_7", "name": "Shrine Bonus", "node_type": "shrine_chance", "value": 0.10, "is_unlocked": false, "is_visible": false}
-	grid[0][11] = {"type": CellType.NODE, "id": "node_0_11", "name": "Pack Size +1", "node_type": "pack_size", "value": 1, "is_unlocked": false, "is_visible": false}
+	# ============================================
+	# COLUMN 3 - CENTER BURDEN PATH (Required)
+	# Normal Packs: HP and Pack Size only
+	# (Omega scaling reserved for later generators)
+	# ============================================
 
-	# Column 1 - Left branch
-	grid[1][1] = {"type": CellType.NODE, "id": "node_1_1", "name": "HP Scaling", "node_type": "hp_base", "value": 5.0, "is_unlocked": false, "is_visible": false}
-	grid[1][2] = {"type": CellType.CONNECTOR, "dirs": ["down", "up", "left"], "is_visible": false}
-	grid[1][3] = {"type": CellType.CONNECTOR, "dirs": ["up", "right"], "is_visible": false}
-	grid[1][6] = {"type": CellType.NODE, "id": "node_1_6", "name": "Reward x1.2", "node_type": "reward_mult", "value": 0.2, "is_unlocked": false, "is_visible": false}
-	grid[1][7] = {"type": CellType.CONNECTOR, "dirs": ["down", "up", "left"], "is_visible": false}
-	grid[1][8] = {"type": CellType.CONNECTOR, "dirs": ["up", "down"], "is_visible": false}
-	grid[1][9] = {"type": CellType.NODE, "id": "node_1_9", "name": "Difficulty x1.1", "node_type": "omega", "value": 0.1, "is_unlocked": false, "is_visible": false}
-	grid[1][10] = {"type": CellType.CONNECTOR, "dirs": ["up", "down"], "is_visible": false}
-	grid[1][11] = {"type": CellType.CONNECTOR, "dirs": ["left", "up"], "is_visible": false}
-
-	# Column 2 - Horizontal connectors only
-	grid[2][3] = {"type": CellType.CONNECTOR, "dirs": ["right", "left"], "is_visible": false}
-	grid[2][9] = {"type": CellType.CONNECTOR, "dirs": ["right", "left"], "is_visible": false}
-
-	# Column 3 - Center spine (main path)
-	grid[3][0] = {"type": CellType.NODE, "id": "end", "name": "Rare Packs Unlock", "node_type": "unlock_generator", "value": "rare_packs", "is_unlocked": false, "is_visible": false, "is_major": true}
-	grid[3][1] = {"type": CellType.CONNECTOR, "dirs": ["up", "down"], "is_visible": false}
-	grid[3][2] = {"type": CellType.NODE, "id": "node_3_2", "name": "HP Scaling", "node_type": "hp_base", "value": 5.0, "is_unlocked": false, "is_visible": false}
-	grid[3][3] = {"type": CellType.CONNECTOR, "dirs": ["up", "down", "left", "right"], "is_visible": false}
-	grid[3][4] = {"type": CellType.NODE, "id": "node_3_4", "name": "Reward x1.2", "node_type": "reward_mult", "value": 0.2, "is_unlocked": false, "is_visible": false}
-	grid[3][5] = {"type": CellType.CONNECTOR, "dirs": ["up", "down"], "is_visible": false}
-	grid[3][6] = {"type": CellType.NODE, "id": "node_3_6", "name": "Pack Size +1", "node_type": "pack_size", "value": 1, "is_unlocked": false, "is_visible": false}
-	grid[3][7] = {"type": CellType.CONNECTOR, "dirs": ["up", "down"], "is_visible": false}
-	grid[3][8] = {"type": CellType.NODE, "id": "node_3_8", "name": "Difficulty x1.1", "node_type": "omega", "value": 0.1, "is_unlocked": false, "is_visible": false}
-	grid[3][9] = {"type": CellType.CONNECTOR, "dirs": ["up", "down", "left", "right"], "is_visible": false}
-	grid[3][10] = {"type": CellType.NODE, "id": "node_3_10", "name": "Chest Bonus", "node_type": "chest_chance", "value": 0.15, "is_unlocked": false, "is_visible": true}
-	grid[3][11] = {"type": CellType.CONNECTOR, "dirs": ["up", "down"], "is_visible": true}
+	# Row 12: START - Normal Packs root
 	grid[3][12] = {"type": CellType.NODE, "id": "start", "name": "Normal Packs", "node_type": "root", "is_unlocked": true, "is_visible": true}
 
-	# Column 4 - Horizontal connectors
-	grid[4][3] = {"type": CellType.CONNECTOR, "dirs": ["right", "left"], "is_visible": false}
-	grid[4][9] = {"type": CellType.CONNECTOR, "dirs": ["right", "left"], "is_visible": false}
+	# Row 11: Connector
+	grid[3][11] = {"type": CellType.CONNECTOR, "dirs": ["up", "down"], "is_visible": true}
 
-	# Column 5 - Right branch
-	grid[5][1] = {"type": CellType.NODE, "id": "node_5_1", "name": "Shrine Bonus", "node_type": "shrine_chance", "value": 0.10, "is_unlocked": false, "is_visible": false}
-	grid[5][2] = {"type": CellType.CONNECTOR, "dirs": ["up", "down", "right"], "is_visible": false}
-	grid[5][3] = {"type": CellType.CONNECTOR, "dirs": ["left", "up"], "is_visible": false}
-	grid[5][6] = {"type": CellType.NODE, "id": "node_5_6", "name": "Reward x1.2", "node_type": "reward_mult", "value": 0.2, "is_unlocked": false, "is_visible": false}
-	grid[5][7] = {"type": CellType.CONNECTOR, "dirs": ["up", "down", "right"], "is_visible": false}
-	grid[5][8] = {"type": CellType.CONNECTOR, "dirs": ["up", "down"], "is_visible": false}
-	grid[5][9] = {"type": CellType.NODE, "id": "node_5_9", "name": "Difficulty x1.1", "node_type": "omega", "value": 0.1, "is_unlocked": false, "is_visible": false}
-	grid[5][10] = {"type": CellType.CONNECTOR, "dirs": ["up", "down"], "is_visible": false}
-	grid[5][11] = {"type": CellType.CONNECTOR, "dirs": ["up", "right"], "is_visible": false}
+	# Row 10: First burden - HP +10
+	grid[3][10] = {"type": CellType.NODE, "id": "burden_1", "name": "HP +10", "node_type": "hp_base", "value": 10.0, "is_unlocked": false, "is_visible": true}
 
-	# Column 6 - Right edge nodes
-	grid[6][2] = {"type": CellType.NODE, "id": "node_6_2", "name": "HP Scaling", "node_type": "hp_base", "value": 5.0, "is_unlocked": false, "is_visible": false}
-	grid[6][7] = {"type": CellType.NODE, "id": "node_6_7", "name": "Pack Size +1", "node_type": "pack_size", "value": 1, "is_unlocked": false, "is_visible": false}
-	grid[6][11] = {"type": CellType.NODE, "id": "node_6_11", "name": "Shrine Bonus", "node_type": "shrine_chance", "value": 0.10, "is_unlocked": false, "is_visible": false}
+	# Row 9: Connector with left/right branches
+	grid[3][9] = {"type": CellType.CONNECTOR, "dirs": ["up", "down", "left", "right"], "is_visible": false}
+
+	# Row 8: Second burden - Pack Size +1
+	grid[3][8] = {"type": CellType.NODE, "id": "burden_2", "name": "Pack +1", "node_type": "pack_size", "value": 1, "is_unlocked": false, "is_visible": false}
+
+	# Row 7: Connector with left/right branches
+	grid[3][7] = {"type": CellType.CONNECTOR, "dirs": ["up", "down", "left", "right"], "is_visible": false}
+
+	# Row 6: MAJOR BURDEN - Biggest jump (HP +30, Pack +2)
+	grid[3][6] = {"type": CellType.NODE, "id": "burden_major", "name": "HP +30 Pack +2", "node_type": "hp_pack_major", "value": {"hp": 30.0, "pack": 2}, "is_unlocked": false, "is_visible": false, "is_major": true}
+
+	# Row 5: Connector with left/right branches
+	grid[3][5] = {"type": CellType.CONNECTOR, "dirs": ["up", "down", "left", "right"], "is_visible": false}
+
+	# Row 4: Fourth burden - HP +15
+	grid[3][4] = {"type": CellType.NODE, "id": "burden_3", "name": "HP +15", "node_type": "hp_base", "value": 15.0, "is_unlocked": false, "is_visible": false}
+
+	# Row 3: Connector with left/right branches
+	grid[3][3] = {"type": CellType.CONNECTOR, "dirs": ["up", "down", "left", "right"], "is_visible": false}
+
+	# Row 2: Fifth burden - Pack Size +1
+	grid[3][2] = {"type": CellType.NODE, "id": "burden_4", "name": "Pack +1", "node_type": "pack_size", "value": 1, "is_unlocked": false, "is_visible": false}
+
+	# Row 1: Connector
+	grid[3][1] = {"type": CellType.CONNECTOR, "dirs": ["up", "down"], "is_visible": false}
+
+	# Row 0: END - Next generator unlock
+	grid[3][0] = {"type": CellType.NODE, "id": "end", "name": "Rare Packs", "node_type": "unlock_generator", "value": "rare_packs", "is_unlocked": false, "is_visible": false, "is_major": true}
+
+	# ============================================
+	# LEFT BRANCHES - CHEST NODES (Columns 0-2)
+	# ============================================
+
+	# Branch from Row 9 (after burden_1)
+	grid[2][9] = {"type": CellType.CONNECTOR, "dirs": ["left", "right"], "is_visible": false}
+	grid[1][9] = {"type": CellType.NODE, "id": "chest_1", "name": "Chest +10%", "node_type": "chest_chance", "value": 0.10, "is_unlocked": false, "is_visible": false}
+
+	# Branch from Row 7 (after burden_2)
+	grid[2][7] = {"type": CellType.CONNECTOR, "dirs": ["left", "right"], "is_visible": false}
+	grid[1][7] = {"type": CellType.NODE, "id": "shrine_1", "name": "Shrine +5%", "node_type": "shrine_chance", "value": 0.05, "is_unlocked": false, "is_visible": false}
+
+	# Branch from Row 5 (after burden_major) - BIGGER REWARD
+	grid[2][5] = {"type": CellType.CONNECTOR, "dirs": ["left", "right"], "is_visible": false}
+	grid[1][5] = {"type": CellType.CONNECTOR, "dirs": ["left", "right"], "is_visible": false}
+	grid[0][5] = {"type": CellType.NODE, "id": "chest_major", "name": "Chest +20%", "node_type": "chest_chance", "value": 0.20, "is_unlocked": false, "is_visible": false, "is_major": true}
+
+	# Branch from Row 3 (after burden_3)
+	grid[2][3] = {"type": CellType.CONNECTOR, "dirs": ["left", "right"], "is_visible": false}
+	grid[1][3] = {"type": CellType.NODE, "id": "shrine_2", "name": "Shrine +10%", "node_type": "shrine_chance", "value": 0.10, "is_unlocked": false, "is_visible": false}
+
+	# ============================================
+	# RIGHT BRANCHES - SHRINE NODES (Columns 4-6)
+	# ============================================
+
+	# Branch from Row 9 (after burden_1)
+	grid[4][9] = {"type": CellType.CONNECTOR, "dirs": ["left", "right"], "is_visible": false}
+	grid[5][9] = {"type": CellType.NODE, "id": "shrine_3", "name": "Shrine +5%", "node_type": "shrine_chance", "value": 0.05, "is_unlocked": false, "is_visible": false}
+
+	# Branch from Row 7 (after burden_2)
+	grid[4][7] = {"type": CellType.CONNECTOR, "dirs": ["left", "right"], "is_visible": false}
+	grid[5][7] = {"type": CellType.NODE, "id": "chest_2", "name": "Chest +10%", "node_type": "chest_chance", "value": 0.10, "is_unlocked": false, "is_visible": false}
+
+	# Branch from Row 5 (after burden_major) - BIGGER REWARD
+	grid[4][5] = {"type": CellType.CONNECTOR, "dirs": ["left", "right"], "is_visible": false}
+	grid[5][5] = {"type": CellType.CONNECTOR, "dirs": ["left", "right"], "is_visible": false}
+	grid[6][5] = {"type": CellType.NODE, "id": "shrine_major", "name": "Shrine +15%", "node_type": "shrine_chance", "value": 0.15, "is_unlocked": false, "is_visible": false, "is_major": true}
+
+	# Branch from Row 3 (after burden_3)
+	grid[4][3] = {"type": CellType.CONNECTOR, "dirs": ["left", "right"], "is_visible": false}
+	grid[5][3] = {"type": CellType.NODE, "id": "chest_3", "name": "Chest +10%", "node_type": "chest_chance", "value": 0.10, "is_unlocked": false, "is_visible": false}
 
 	return grid
 
@@ -722,16 +759,33 @@ func purchase_node(generator_id: String, node_id: String) -> bool:
 func _apply_node_effect(generator_id: String, node: Dictionary) -> void:
 	var node_type = node.get("type", "")
 	var value = node.get("value", 0)
-	
+
 	match node_type:
 		"enemy_hp":
+			# Percentage HP increase (legacy)
 			var gen = generators.get(generator_id)
 			if gen:
 				gen["hp_base"] = gen["hp_base"] * (1.0 + value)
+		"hp_base":
+			# Flat HP increase (burden nodes)
+			var gen = generators.get(generator_id)
+			if gen:
+				gen["hp_base"] = gen["hp_base"] + value
 		"pack_size":
 			var gen = generators.get(generator_id)
 			if gen:
 				gen["pack_size"] = gen["pack_size"] + int(value)
+		"omega":
+			# Difficulty multiplier increase (later generators only)
+			var gen = generators.get(generator_id)
+			if gen:
+				gen["omega"] = gen["omega"] + value
+		"hp_pack_major":
+			# Major burden node - applies both HP and Pack Size
+			var gen = generators.get(generator_id)
+			if gen and value is Dictionary:
+				gen["hp_base"] = gen["hp_base"] + value.get("hp", 0.0)
+				gen["pack_size"] = gen["pack_size"] + int(value.get("pack", 0))
 		"chest_chance":
 			chest_chance_bonus += value
 		"shrine_chance":

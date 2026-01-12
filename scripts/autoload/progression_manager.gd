@@ -5,6 +5,7 @@ signal potential_changed(available: int, total: int)
 signal allocation_changed(talent_id: String, amount: int)
 signal experience_gained(amount: int, total: int)
 signal phase_unlocked(phase: int, phase_name: String)
+signal gold_changed(new_amount: int)
 
 # Currencies
 var total_potential: int = 0
@@ -161,6 +162,7 @@ func _on_phase_unlocked(phase: int) -> void:
 
 func add_gold(amount: int) -> void:
 	total_gold += amount
+	gold_changed.emit(total_gold)
 
 func get_gold() -> int:
 	return total_gold
@@ -168,6 +170,7 @@ func get_gold() -> int:
 func spend_gold(amount: int) -> bool:
 	if total_gold >= amount:
 		total_gold -= amount
+		gold_changed.emit(total_gold)
 		return true
 	return false
 
@@ -194,3 +197,4 @@ func reset_all() -> void:
 	current_phase = 0
 	potential_changed.emit(0, 0)
 	experience_gained.emit(0, 0)
+	gold_changed.emit(0)

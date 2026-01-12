@@ -20,8 +20,10 @@ var updating_selection: bool = false  # Prevent recursion
 func _ready() -> void:
 	# Connect category buttons
 	if abilities_button:
+		abilities_button.toggle_mode = false
 		abilities_button.pressed.connect(_on_abilities_pressed)
 	if aspects_button:
+		aspects_button.toggle_mode = false
 		aspects_button.pressed.connect(_on_aspects_pressed)
 
 	# Connect to AbilityManager signals
@@ -53,8 +55,10 @@ func show_abilities_category() -> void:
 	# Update button states
 	if abilities_button:
 		abilities_button.disabled = true
+		abilities_button.release_focus()
 	if aspects_button:
 		aspects_button.disabled = false
+		aspects_button.release_focus()
 
 	# Populate summary list
 	_populate_abilities_list()
@@ -77,8 +81,10 @@ func show_aspects_category() -> void:
 	# Update button states
 	if abilities_button:
 		abilities_button.disabled = false
+		abilities_button.release_focus()
 	if aspects_button:
 		aspects_button.disabled = true
+		aspects_button.release_focus()
 
 	# Populate summary list
 	_populate_aspects_list()
@@ -217,9 +223,3 @@ func _on_aspect_leveled(aspect: Aspect, _new_level: int) -> void:
 	# Refresh detail panel if this aspect is selected
 	if selected_talent == aspect and aspect_detail_panel and aspect_detail_panel.has_method("show_aspect"):
 		aspect_detail_panel.show_aspect(aspect)
-
-func refresh_all_buttons() -> void:
-	# Called when potential changes to update all allocation buttons
-	for row in summary_rows:
-		if row.has_method("update_button_states"):
-			row.update_button_states()

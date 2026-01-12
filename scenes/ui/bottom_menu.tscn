@@ -14,7 +14,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 16
-text = "1"
+text = "Gens"
 
 [node name="Button2" type="Button" parent="."]
 custom_minimum_size = Vector2(44, 44)
@@ -22,7 +22,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 16
-text = "2"
+text = "Tasks"
 
 [node name="Button3" type="Button" parent="."]
 custom_minimum_size = Vector2(44, 44)
@@ -30,7 +30,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 16
-text = "3"
+text = "Talents"
 
 [node name="Button4" type="Button" parent="."]
 custom_minimum_size = Vector2(44, 44)
@@ -38,7 +38,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 16
-text = "4"
+text = "???"
 
 [node name="Button5" type="Button" parent="."]
 custom_minimum_size = Vector2(44, 44)
@@ -46,4 +46,4 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 16
-text = "5"
+text = "Menus"

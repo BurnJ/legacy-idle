@@ -29,16 +29,7 @@ func _initialize_aspects() -> void:
 	aspects[spirit.id] = spirit
 	aspect_order.append(spirit.id)
 
-	# Placeholder locked aspects
-	for i in range(2, 4):
-		var locked_aspect = Aspect.new()
-		locked_aspect.id = "locked_%d" % i
-		locked_aspect.name = "???"
-		locked_aspect.icon = "[?]"
-		locked_aspect.is_unlocked = false
-
-		aspects[locked_aspect.id] = locked_aspect
-		aspect_order.append(locked_aspect.id)
+	# Future aspects will be added here as designed
 
 func _tick_progress(delta: float) -> void:
 	"""Generate progress for all aspects based on their allocations."""

@@ -1,6 +1,5 @@
 extends Panel
 
-@onready var icon_label: Label = $MarginContainer/Content/IconLabel
 @onready var name_label: Label = $MarginContainer/Content/NameLabel
 @onready var level_label: Label = $MarginContainer/Content/LevelLabel
 @onready var stat_label: Label = $MarginContainer/Content/StatLabel
@@ -48,11 +47,9 @@ func update_display() -> void:
 	if not aspect:
 		return
 
-	if icon_label:
-		icon_label.text = aspect.icon
-
 	if name_label:
-		name_label.text = aspect.name
+		# Prefix name with icon placeholder (compact) to avoid separate column
+		name_label.text = "%s %s" % [aspect.icon, aspect.name]
 
 	if level_label:
 		level_label.text = "Lv.%d" % aspect.level

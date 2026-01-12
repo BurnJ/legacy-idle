@@ -17,6 +17,7 @@ config/icon="res://icon.svg"
 
 [autoload]
 
+NumberFormatter="*res://scripts/autoload/number_formatter.gd"
 ProgressionManager="*res://scripts/autoload/progression_manager.gd"
 TaskManager="*res://scripts/autoload/task_manager.gd"
 EnergyManager="*res://scripts/autoload/energy_manager.gd"
@@ -24,6 +25,8 @@ AbilityManager="*res://scripts/autoload/ability_manager.gd"
 AspectManager="*res://scripts/autoload/aspect_manager.gd"
 JuicerManager="*res://scripts/autoload/juicer_manager.gd"
 GeneratorManager="*res://scripts/autoload/generator_manager.gd"
+SurvivabilityManager="*res://scripts/autoload/survivability_manager.gd"
+GoldShopManager="*res://scripts/autoload/gold_shop_manager.gd"
 
 [display]
 

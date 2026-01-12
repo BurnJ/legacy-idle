@@ -35,25 +35,62 @@ func get_total_drain() -> float:
 func is_sustained() -> bool:
 	return get_regen_rate() >= get_total_drain()
 
-# --- T_recovery Calculation ---
+# --- Energy Drag Calculation (T_Drag contribution from Energy) ---
 
-func calculate_t_recovery(t_clear: float) -> float:
+func calculate_energy_drag(base_t_clear: float) -> float:
 	var capacity = get_max_capacity()
 	var regen = get_regen_rate()
 	var drain = get_total_drain()
 
-	# Shortcut: if regen >= drain, always sustained
+	# If sustained, no drag
 	if regen >= drain:
 		return 0.0
 
-	var energy_available = capacity + (regen * t_clear)
-	var energy_needed = drain * t_clear
+	var net_rate = drain - regen  # Positive when draining faster than regenerating
+	var sustain_duration = capacity / net_rate if net_rate > 0 else INF
 
-	if energy_available >= energy_needed:
+	# If capacity covers the full clear, no drag
+	if sustain_duration >= base_t_clear:
 		return 0.0
 
-	var deficit = energy_needed - energy_available
-	return deficit / regen if regen > 0 else 0.0
+	# Time spent energy-starved during combat
+	var starved_time = base_t_clear - sustain_duration
+
+	# Drag = time waiting on regen trickle between attacks
+	return starved_time * (net_rate / regen) if regen > 0 else 0.0
+
+# --- Energy Drag Breakdown (for UI display) ---
+
+func get_energy_drag_breakdown(base_t_clear: float) -> Dictionary:
+	var capacity = get_max_capacity()
+	var regen = get_regen_rate()
+	var drain = get_total_drain()
+	var net_rate = drain - regen
+
+	var breakdown = {
+		"capacity": capacity,
+		"regen": regen,
+		"drain": drain,
+		"net_rate": net_rate,
+		"is_sustained": regen >= drain,
+		"sustain_duration": 0.0,
+		"starved_time": 0.0,
+		"energy_drag": 0.0
+	}
+
+	if regen >= drain:
+		breakdown.sustain_duration = INF
+		return breakdown
+
+	breakdown.sustain_duration = capacity / net_rate if net_rate > 0 else INF
+
+	if breakdown.sustain_duration >= base_t_clear:
+		return breakdown
+
+	breakdown.starved_time = base_t_clear - breakdown.sustain_duration
+	breakdown.energy_drag = breakdown.starved_time * (net_rate / regen) if regen > 0 else 0.0
+
+	return breakdown
 
 # --- Runtime Energy Simulation (for UI) ---
 

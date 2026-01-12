@@ -36,7 +36,7 @@ theme_override_constants/separation = 6
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 14
-text = "UNARMED STRIKE"
+text = "BASIC STRIKE"
 horizontal_alignment = 1
 
 [node name="StatsLabel" type="Label" parent="MarginContainer/VBoxContainer"]

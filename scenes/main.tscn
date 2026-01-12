@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://djma5nxa3jac7" path="res://scripts/ui/task_list_panel.gd" id="7_tasklist"]
 [ext_resource type="PackedScene" path="res://scenes/ui/menu3_vertical_progression.tscn" id="8_menu3"]
 [ext_resource type="PackedScene" path="res://scenes/ui/atlas_tree_screen.tscn" id="9_atlas"]
+[ext_resource type="PackedScene" uid="uid://dgold_shop_panel" path="res://scenes/ui/gold_shop_panel.tscn" id="10_shop"]
 
 [node name="Main" type="Control"]
 layout_mode = 3
@@ -112,7 +113,7 @@ horizontal_alignment = 1
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 11
-text = "Enemies release 1 Potential per Loop"
+text = "You Siphon 1 Potential per Loop"
 horizontal_alignment = 1
 
 [node name="G2" type="Panel" parent="MarginContainer/VBoxContainer/ContentContainer/Menu1_Generators/GeneratorPanels"]
@@ -304,6 +305,13 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 12
 text = "Stats"
 
+[node name="ShopButton" type="Button" parent="MarginContainer/VBoxContainer/ContentContainer/Menu5_Systems/SystemsPanel"]
+custom_minimum_size = Vector2(120, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 12
+text = "Gold Shop"
+
 [node name="BottomMenu" parent="MarginContainer/VBoxContainer" instance=ExtResource("3_pnxc8")]
 layout_mode = 2
 
@@ -317,5 +325,9 @@ visible = false
 layout_mode = 1
 
 [node name="AtlasTreeScreen" parent="." instance=ExtResource("9_atlas")]
+visible = false
+layout_mode = 1
+
+[node name="GoldShopPanel" parent="." instance=ExtResource("10_shop")]
 visible = false
 layout_mode = 1

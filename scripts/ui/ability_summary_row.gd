@@ -1,9 +1,8 @@
 extends Panel
 
-@onready var icon_label: Label = $MarginContainer/Content/IconLabel
 @onready var name_label: Label = $MarginContainer/Content/NameLabel
-@onready var level_label: Label = $MarginContainer/Content/LevelLabel
 @onready var stat_label: Label = $MarginContainer/Content/StatLabel
+@onready var level_label: Label = $MarginContainer/Content/LevelLabel
 @onready var progress_bar: ProgressBar = $MarginContainer/Content/ProgressContainer/ProgressBar
 @onready var progress_label: Label = $MarginContainer/Content/ProgressLabel
 @onready var minus_button: Button = $MarginContainer/Content/MinusButton
@@ -13,7 +12,7 @@ extends Panel
 
 var ability: Ability = null
 var is_selected: bool = false
-var updating_state: bool = false  # Prevent recursion
+var updating_state: bool = false
 
 signal row_selected(ability: Ability)
 
@@ -48,17 +47,14 @@ func update_display() -> void:
 	if not ability:
 		return
 
-	if icon_label:
-		icon_label.text = ability.icon
-
 	if name_label:
 		name_label.text = ability.name
 
+	if stat_label:
+		stat_label.text = "DPS:" + NumberFormatter.format_number(ability.get_dps())
+
 	if level_label:
 		level_label.text = "Lv.%d" % ability.level
-
-	if stat_label:
-		stat_label.text = "DPS:%.0f" % ability.get_dps()
 
 	update_progress_bar()
 	update_allocation_display()
@@ -72,9 +68,9 @@ func update_progress_bar() -> void:
 		progress_label.text = "MAX"
 	else:
 		progress_bar.value = ability.get_progress_percent()
-		var current = int(ability.get_progress_in_current_level())
+		var current = ability.get_progress_in_current_level()
 		var required = ability.get_progress_for_current_level()
-		progress_label.text = "%d/%d" % [current, required]
+		progress_label.text = NumberFormatter.format_progress(current, required)
 
 func update_allocation_display() -> void:
 	if not ability or not allocation_label:
@@ -85,9 +81,7 @@ func update_allocation_display() -> void:
 		var prog_mgr = get_node("/root/ProgressionManager")
 		allocation = prog_mgr.get_allocation(ability.id)
 
-	allocation_label.text = "%d" % allocation
-
-	# Update button states
+	allocation_label.text = NumberFormatter.format_number(allocation)
 	update_button_states()
 
 func update_button_states() -> void:
@@ -167,7 +161,6 @@ func _on_gui_input(event: InputEvent) -> void:
 func _on_minus_pressed() -> void:
 	if not ability:
 		return
-
 	if has_node("/root/ProgressionManager"):
 		var prog_mgr = get_node("/root/ProgressionManager")
 		prog_mgr.deallocate(ability.id, 1)
@@ -175,7 +168,6 @@ func _on_minus_pressed() -> void:
 func _on_plus_pressed() -> void:
 	if not ability:
 		return
-
 	if has_node("/root/ProgressionManager"):
 		var prog_mgr = get_node("/root/ProgressionManager")
 		prog_mgr.allocate(ability.id, 1)
@@ -183,7 +175,6 @@ func _on_plus_pressed() -> void:
 func _on_max_pressed() -> void:
 	if not ability:
 		return
-
 	if has_node("/root/ProgressionManager"):
 		var prog_mgr = get_node("/root/ProgressionManager")
 		prog_mgr.allocate_max(ability.id)

@@ -119,12 +119,20 @@ func update_loop_time(duration: float, breakdown: Dictionary = {}) -> void:
 
 func update_timer_display() -> void:
 	if show_formula and not formula_breakdown.is_empty():
-		# Show formula breakdown
+		# Show 3-phase formula breakdown: T_tick = T_traverse + T_engage + T_clear
+		# where T_clear = Base_T_clear + T_Drag
 		var t_traverse = formula_breakdown.get("t_traverse", 0.0)
 		var t_engage = formula_breakdown.get("t_engage", 0.0)
-		var t_clear = formula_breakdown.get("t_clear", 0.0)
-		var t_recovery = formula_breakdown.get("t_recovery", 0.0)
-		timer_label.text = "%.1fs + %.1fs + %.1fs + %.1fs = %.2fs" % [t_traverse, t_engage, t_clear, t_recovery, current_duration]
+		var base_t_clear = formula_breakdown.get("base_t_clear", 0.0)
+		var t_drag = formula_breakdown.get("t_drag", 0.0)
+		var t_clear = formula_breakdown.get("t_clear", base_t_clear + t_drag)
+
+		if t_drag > 0:
+			# Show T_clear with drag breakdown
+			timer_label.text = "%.1fs + %.1fs + (%.1fs + %.1fs) = %.2fs" % [t_traverse, t_engage, base_t_clear, t_drag, current_duration]
+		else:
+			# No drag - show simple 3-phase formula
+			timer_label.text = "%.1fs + %.1fs + %.1fs = %.2fs" % [t_traverse, t_engage, t_clear, current_duration]
 	else:
 		# Show normal time
 		timer_label.text = "Loop: %.2fs" % current_duration

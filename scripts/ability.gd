@@ -17,8 +17,19 @@ func get_base_damage() -> float:
 	# TODO: Level scaling to be determined
 	return base_damage
 
+func get_weapon_bonus() -> float:
+	# Get weapon DPS bonus from GoldShopManager
+	var tree = Engine.get_main_loop()
+	if tree == null:
+		return 0.0
+	var root = tree.root
+	if root == null or not root.has_node("/root/GoldShopManager"):
+		return 0.0
+	var shop_mgr = root.get_node("/root/GoldShopManager")
+	return shop_mgr.get_weapon_dps()
+
 func get_dps() -> float:
-	return get_base_damage() * attack_speed
+	return (get_base_damage() + get_weapon_bonus()) * attack_speed
 
 func get_drain() -> float:
 	if is_auto_cast_enabled:

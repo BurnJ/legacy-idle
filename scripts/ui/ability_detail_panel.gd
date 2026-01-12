@@ -45,12 +45,12 @@ func show_ability(ability: Ability) -> void:
 		title_label.text = ability.name.to_upper()
 
 	if stats_label:
-		stats_label.text = "Level: %d || Base Damage: %.0f || Attack Speed: %.0f/sec || DPS: %.0f || Energy Drain: %.0f/sec" % [
+		stats_label.text = "Level: %d || Base Damage: %s || Attack Speed: %.1f/sec || DPS: %s || Energy Drain: %s/sec" % [
 			ability.level,
-			ability.get_base_damage(),
+			NumberFormatter.format_number(ability.get_base_damage()),
 			ability.attack_speed,
-			ability.get_dps(),
-			ability.energy_drain
+			NumberFormatter.format_number(ability.get_dps()),
+			NumberFormatter.format_number(ability.energy_drain)
 		]
 
 	# Update progression display
@@ -82,21 +82,21 @@ func update_progression_display() -> void:
 		if current_ability.is_max_level():
 			progress_info_label.text = "Progress: MAX"
 		else:
-			var current = int(current_ability.get_progress_in_current_level())
+			var current = current_ability.get_progress_in_current_level()
 			var required = current_ability.get_progress_for_current_level()
-			progress_info_label.text = "Progress: %d/%d" % [current, required]
+			progress_info_label.text = "Progress: " + NumberFormatter.format_progress(current, required)
 
 	# Generating label
 	if generating_label:
 		if allocation > 0 and not current_ability.is_max_level():
-			generating_label.text = "Generating: +%d/sec" % allocation
+			generating_label.text = "Generating: +" + NumberFormatter.format_number(allocation) + "/sec"
 			generating_label.visible = true
 		else:
 			generating_label.visible = false
 
 	# Allocated label
 	if allocated_label:
-		allocated_label.text = "Allocated: %d Potential" % allocation
+		allocated_label.text = "Allocated: " + NumberFormatter.format_number(allocation) + " Potential"
 
 	# Refund button
 	if refund_button:
@@ -131,10 +131,10 @@ func _on_ability_progress_updated(updated_ability: Ability) -> void:
 		update_progression_display()
 		# Also update stats label
 		if stats_label:
-			stats_label.text = "Level: %d || Base Damage: %.0f || Attack Speed: %.0f/sec || DPS: %.0f || Energy Drain: %.0f/sec" % [
+			stats_label.text = "Level: %d || Base Damage: %s || Attack Speed: %.1f/sec || DPS: %s || Energy Drain: %s/sec" % [
 				updated_ability.level,
-				updated_ability.get_base_damage(),
+				NumberFormatter.format_number(updated_ability.get_base_damage()),
 				updated_ability.attack_speed,
-				updated_ability.get_dps(),
-				updated_ability.energy_drain
+				NumberFormatter.format_number(updated_ability.get_dps()),
+				NumberFormatter.format_number(updated_ability.energy_drain)
 			]
