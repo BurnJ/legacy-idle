@@ -1,0 +1,1195 @@
+{
+  "version": "1.0",
+  "generated_at": "2026-01-12T07:12:35.922Z",
+  "sources": [
+    {
+      "file": "C:\\Users\\I will\\Documents\\legacy-idle\\docs\\energy_system_implementation.md",
+      "symbol": "ENERGY_TALENTS block",
+      "lines": "353-354",
+      "notes": "Defines energy-related talents and their parameters."
+    },
+    {
+      "file": "C:\\Users\\I will\\Documents\\legacy-idle\\docs\\menu3_vertical_progression.md",
+      "symbol": "unarmed_strike initialization",
+      "lines": "288-292",
+      "notes": "Defines base ability stats and sample cost growth for abilities."
+    }
+  ],
+  "potential": {
+    "currency_name": "Potential",
+    "balances": {
+      "initial": 0,
+      "caps": null
+    },
+    "other_sinks": []
+  },
+  "talents": [
+    {
+      "id": "unarmed_strike",
+      "display_name": "Unarmed Strike",
+      "category": "dps",
+      "max_level": 100,
+      "prereqs": [],
+      "cost": {
+        "type": "potential",
+        "rule": "formula_rounded",
+        "table": [
+          {
+            "level": 1,
+            "cost": 10
+          },
+          {
+            "level": 2,
+            "cost": 12
+          },
+          {
+            "level": 3,
+            "cost": 13
+          },
+          {
+            "level": 4,
+            "cost": 15
+          },
+          {
+            "level": 5,
+            "cost": 17
+          },
+          {
+            "level": 6,
+            "cost": 20
+          },
+          {
+            "level": 7,
+            "cost": 23
+          },
+          {
+            "level": 8,
+            "cost": 27
+          },
+          {
+            "level": 9,
+            "cost": 31
+          },
+          {
+            "level": 10,
+            "cost": 35
+          },
+          {
+            "level": 11,
+            "cost": 40
+          },
+          {
+            "level": 12,
+            "cost": 47
+          },
+          {
+            "level": 13,
+            "cost": 54
+          },
+          {
+            "level": 14,
+            "cost": 62
+          },
+          {
+            "level": 15,
+            "cost": 71
+          },
+          {
+            "level": 16,
+            "cost": 81
+          },
+          {
+            "level": 17,
+            "cost": 94
+          },
+          {
+            "level": 18,
+            "cost": 108
+          },
+          {
+            "level": 19,
+            "cost": 124
+          },
+          {
+            "level": 20,
+            "cost": 142
+          },
+          {
+            "level": 21,
+            "cost": 164
+          },
+          {
+            "level": 22,
+            "cost": 188
+          },
+          {
+            "level": 23,
+            "cost": 216
+          },
+          {
+            "level": 24,
+            "cost": 249
+          },
+          {
+            "level": 25,
+            "cost": 286
+          },
+          {
+            "level": 26,
+            "cost": 329
+          },
+          {
+            "level": 27,
+            "cost": 379
+          },
+          {
+            "level": 28,
+            "cost": 435
+          },
+          {
+            "level": 29,
+            "cost": 501
+          },
+          {
+            "level": 30,
+            "cost": 576
+          },
+          {
+            "level": 31,
+            "cost": 662
+          },
+          {
+            "level": 32,
+            "cost": 761
+          },
+          {
+            "level": 33,
+            "cost": 876
+          },
+          {
+            "level": 34,
+            "cost": 1007
+          },
+          {
+            "level": 35,
+            "cost": 1158
+          },
+          {
+            "level": 36,
+            "cost": 1332
+          },
+          {
+            "level": 37,
+            "cost": 1532
+          },
+          {
+            "level": 38,
+            "cost": 1761
+          },
+          {
+            "level": 39,
+            "cost": 2025
+          },
+          {
+            "level": 40,
+            "cost": 2329
+          },
+          {
+            "level": 41,
+            "cost": 2679
+          },
+          {
+            "level": 42,
+            "cost": 3080
+          },
+          {
+            "level": 43,
+            "cost": 3542
+          },
+          {
+            "level": 44,
+            "cost": 4074
+          },
+          {
+            "level": 45,
+            "cost": 4685
+          },
+          {
+            "level": 46,
+            "cost": 5388
+          },
+          {
+            "level": 47,
+            "cost": 6196
+          },
+          {
+            "level": 48,
+            "cost": 7125
+          },
+          {
+            "level": 49,
+            "cost": 8194
+          },
+          {
+            "level": 50,
+            "cost": 9423
+          },
+          {
+            "level": 51,
+            "cost": 10837
+          },
+          {
+            "level": 52,
+            "cost": 12462
+          },
+          {
+            "level": 53,
+            "cost": 14331
+          },
+          {
+            "level": 54,
+            "cost": 16481
+          },
+          {
+            "level": 55,
+            "cost": 18953
+          },
+          {
+            "level": 56,
+            "cost": 21796
+          },
+          {
+            "level": 57,
+            "cost": 25066
+          },
+          {
+            "level": 58,
+            "cost": 28826
+          },
+          {
+            "level": 59,
+            "cost": 33149
+          },
+          {
+            "level": 60,
+            "cost": 38122
+          },
+          {
+            "level": 61,
+            "cost": 43840
+          },
+          {
+            "level": 62,
+            "cost": 50416
+          },
+          {
+            "level": 63,
+            "cost": 57978
+          },
+          {
+            "level": 64,
+            "cost": 66675
+          },
+          {
+            "level": 65,
+            "cost": 76676
+          },
+          {
+            "level": 66,
+            "cost": 88178
+          },
+          {
+            "level": 67,
+            "cost": 101405
+          },
+          {
+            "level": 68,
+            "cost": 116615
+          },
+          {
+            "level": 69,
+            "cost": 134108
+          },
+          {
+            "level": 70,
+            "cost": 154224
+          },
+          {
+            "level": 71,
+            "cost": 177357
+          },
+          {
+            "level": 72,
+            "cost": 203961
+          },
+          {
+            "level": 73,
+            "cost": 234555
+          },
+          {
+            "level": 74,
+            "cost": 269738
+          },
+          {
+            "level": 75,
+            "cost": 310199
+          },
+          {
+            "level": 76,
+            "cost": 356729
+          },
+          {
+            "level": 77,
+            "cost": 410238
+          },
+          {
+            "level": 78,
+            "cost": 471774
+          },
+          {
+            "level": 79,
+            "cost": 542540
+          },
+          {
+            "level": 80,
+            "cost": 623921
+          },
+          {
+            "level": 81,
+            "cost": 717509
+          },
+          {
+            "level": 82,
+            "cost": 825135
+          },
+          {
+            "level": 83,
+            "cost": 948905
+          },
+          {
+            "level": 84,
+            "cost": 1091241
+          },
+          {
+            "level": 85,
+            "cost": 1254927
+          },
+          {
+            "level": 86,
+            "cost": 1443166
+          },
+          {
+            "level": 87,
+            "cost": 1659641
+          },
+          {
+            "level": 88,
+            "cost": 1908588
+          },
+          {
+            "level": 89,
+            "cost": 2194876
+          },
+          {
+            "level": 90,
+            "cost": 2524107
+          },
+          {
+            "level": 91,
+            "cost": 2902723
+          },
+          {
+            "level": 92,
+            "cost": 3338132
+          },
+          {
+            "level": 93,
+            "cost": 3838852
+          },
+          {
+            "level": 94,
+            "cost": 4414679
+          },
+          {
+            "level": 95,
+            "cost": 5076881
+          },
+          {
+            "level": 96,
+            "cost": 5838413
+          },
+          {
+            "level": 97,
+            "cost": 6714175
+          },
+          {
+            "level": 98,
+            "cost": 7721302
+          },
+          {
+            "level": 99,
+            "cost": 8879497
+          },
+          {
+            "level": 100,
+            "cost": 10211421
+          }
+        ],
+        "expression": "cost(level) = round(10 * 1.15^(level-1))",
+        "source_ref": "C:\\Users\\I will\\Documents\\legacy-idle\\docs\\menu3_vertical_progression.md:288-292"
+      },
+      "effect": {
+        "affects": [
+          "dps"
+        ],
+        "stacking": "add",
+        "rule": "linear_per_level",
+        "table": [
+          {
+            "level": 1,
+            "delta": {
+              "base_damage": 5,
+              "dps": 6
+            }
+          },
+          {
+            "level": 2,
+            "delta": {
+              "base_damage": 7,
+              "dps": 8.4
+            }
+          },
+          {
+            "level": 3,
+            "delta": {
+              "base_damage": 9,
+              "dps": 10.8
+            }
+          },
+          {
+            "level": 4,
+            "delta": {
+              "base_damage": 11,
+              "dps": 13.2
+            }
+          },
+          {
+            "level": 5,
+            "delta": {
+              "base_damage": 13,
+              "dps": 15.6
+            }
+          },
+          {
+            "level": 6,
+            "delta": {
+              "base_damage": 15,
+              "dps": 18
+            }
+          },
+          {
+            "level": 7,
+            "delta": {
+              "base_damage": 17,
+              "dps": 20.4
+            }
+          },
+          {
+            "level": 8,
+            "delta": {
+              "base_damage": 19,
+              "dps": 22.8
+            }
+          },
+          {
+            "level": 9,
+            "delta": {
+              "base_damage": 21,
+              "dps": 25.2
+            }
+          },
+          {
+            "level": 10,
+            "delta": {
+              "base_damage": 23,
+              "dps": 27.6
+            }
+          },
+          {
+            "level": 11,
+            "delta": {
+              "base_damage": 25,
+              "dps": 30
+            }
+          },
+          {
+            "level": 12,
+            "delta": {
+              "base_damage": 27,
+              "dps": 32.4
+            }
+          },
+          {
+            "level": 13,
+            "delta": {
+              "base_damage": 29,
+              "dps": 34.8
+            }
+          },
+          {
+            "level": 14,
+            "delta": {
+              "base_damage": 31,
+              "dps": 37.2
+            }
+          },
+          {
+            "level": 15,
+            "delta": {
+              "base_damage": 33,
+              "dps": 39.6
+            }
+          },
+          {
+            "level": 16,
+            "delta": {
+              "base_damage": 35,
+              "dps": 42
+            }
+          },
+          {
+            "level": 17,
+            "delta": {
+              "base_damage": 37,
+              "dps": 44.4
+            }
+          },
+          {
+            "level": 18,
+            "delta": {
+              "base_damage": 39,
+              "dps": 46.8
+            }
+          },
+          {
+            "level": 19,
+            "delta": {
+              "base_damage": 41,
+              "dps": 49.2
+            }
+          },
+          {
+            "level": 20,
+            "delta": {
+              "base_damage": 43,
+              "dps": 51.6
+            }
+          },
+          {
+            "level": 21,
+            "delta": {
+              "base_damage": 45,
+              "dps": 54
+            }
+          },
+          {
+            "level": 22,
+            "delta": {
+              "base_damage": 47,
+              "dps": 56.4
+            }
+          },
+          {
+            "level": 23,
+            "delta": {
+              "base_damage": 49,
+              "dps": 58.8
+            }
+          },
+          {
+            "level": 24,
+            "delta": {
+              "base_damage": 51,
+              "dps": 61.2
+            }
+          },
+          {
+            "level": 25,
+            "delta": {
+              "base_damage": 53,
+              "dps": 63.6
+            }
+          },
+          {
+            "level": 26,
+            "delta": {
+              "base_damage": 55,
+              "dps": 66
+            }
+          },
+          {
+            "level": 27,
+            "delta": {
+              "base_damage": 57,
+              "dps": 68.4
+            }
+          },
+          {
+            "level": 28,
+            "delta": {
+              "base_damage": 59,
+              "dps": 70.8
+            }
+          },
+          {
+            "level": 29,
+            "delta": {
+              "base_damage": 61,
+              "dps": 73.2
+            }
+          },
+          {
+            "level": 30,
+            "delta": {
+              "base_damage": 63,
+              "dps": 75.6
+            }
+          },
+          {
+            "level": 31,
+            "delta": {
+              "base_damage": 65,
+              "dps": 78
+            }
+          },
+          {
+            "level": 32,
+            "delta": {
+              "base_damage": 67,
+              "dps": 80.4
+            }
+          },
+          {
+            "level": 33,
+            "delta": {
+              "base_damage": 69,
+              "dps": 82.8
+            }
+          },
+          {
+            "level": 34,
+            "delta": {
+              "base_damage": 71,
+              "dps": 85.2
+            }
+          },
+          {
+            "level": 35,
+            "delta": {
+              "base_damage": 73,
+              "dps": 87.6
+            }
+          },
+          {
+            "level": 36,
+            "delta": {
+              "base_damage": 75,
+              "dps": 90
+            }
+          },
+          {
+            "level": 37,
+            "delta": {
+              "base_damage": 77,
+              "dps": 92.4
+            }
+          },
+          {
+            "level": 38,
+            "delta": {
+              "base_damage": 79,
+              "dps": 94.8
+            }
+          },
+          {
+            "level": 39,
+            "delta": {
+              "base_damage": 81,
+              "dps": 97.2
+            }
+          },
+          {
+            "level": 40,
+            "delta": {
+              "base_damage": 83,
+              "dps": 99.6
+            }
+          },
+          {
+            "level": 41,
+            "delta": {
+              "base_damage": 85,
+              "dps": 102
+            }
+          },
+          {
+            "level": 42,
+            "delta": {
+              "base_damage": 87,
+              "dps": 104.4
+            }
+          },
+          {
+            "level": 43,
+            "delta": {
+              "base_damage": 89,
+              "dps": 106.8
+            }
+          },
+          {
+            "level": 44,
+            "delta": {
+              "base_damage": 91,
+              "dps": 109.2
+            }
+          },
+          {
+            "level": 45,
+            "delta": {
+              "base_damage": 93,
+              "dps": 111.6
+            }
+          },
+          {
+            "level": 46,
+            "delta": {
+              "base_damage": 95,
+              "dps": 114
+            }
+          },
+          {
+            "level": 47,
+            "delta": {
+              "base_damage": 97,
+              "dps": 116.4
+            }
+          },
+          {
+            "level": 48,
+            "delta": {
+              "base_damage": 99,
+              "dps": 118.8
+            }
+          },
+          {
+            "level": 49,
+            "delta": {
+              "base_damage": 101,
+              "dps": 121.2
+            }
+          },
+          {
+            "level": 50,
+            "delta": {
+              "base_damage": 103,
+              "dps": 123.6
+            }
+          },
+          {
+            "level": 51,
+            "delta": {
+              "base_damage": 105,
+              "dps": 126
+            }
+          },
+          {
+            "level": 52,
+            "delta": {
+              "base_damage": 107,
+              "dps": 128.4
+            }
+          },
+          {
+            "level": 53,
+            "delta": {
+              "base_damage": 109,
+              "dps": 130.8
+            }
+          },
+          {
+            "level": 54,
+            "delta": {
+              "base_damage": 111,
+              "dps": 133.2
+            }
+          },
+          {
+            "level": 55,
+            "delta": {
+              "base_damage": 113,
+              "dps": 135.6
+            }
+          },
+          {
+            "level": 56,
+            "delta": {
+              "base_damage": 115,
+              "dps": 138
+            }
+          },
+          {
+            "level": 57,
+            "delta": {
+              "base_damage": 117,
+              "dps": 140.4
+            }
+          },
+          {
+            "level": 58,
+            "delta": {
+              "base_damage": 119,
+              "dps": 142.8
+            }
+          },
+          {
+            "level": 59,
+            "delta": {
+              "base_damage": 121,
+              "dps": 145.2
+            }
+          },
+          {
+            "level": 60,
+            "delta": {
+              "base_damage": 123,
+              "dps": 147.6
+            }
+          },
+          {
+            "level": 61,
+            "delta": {
+              "base_damage": 125,
+              "dps": 150
+            }
+          },
+          {
+            "level": 62,
+            "delta": {
+              "base_damage": 127,
+              "dps": 152.4
+            }
+          },
+          {
+            "level": 63,
+            "delta": {
+              "base_damage": 129,
+              "dps": 154.8
+            }
+          },
+          {
+            "level": 64,
+            "delta": {
+              "base_damage": 131,
+              "dps": 157.2
+            }
+          },
+          {
+            "level": 65,
+            "delta": {
+              "base_damage": 133,
+              "dps": 159.6
+            }
+          },
+          {
+            "level": 66,
+            "delta": {
+              "base_damage": 135,
+              "dps": 162
+            }
+          },
+          {
+            "level": 67,
+            "delta": {
+              "base_damage": 137,
+              "dps": 164.4
+            }
+          },
+          {
+            "level": 68,
+            "delta": {
+              "base_damage": 139,
+              "dps": 166.8
+            }
+          },
+          {
+            "level": 69,
+            "delta": {
+              "base_damage": 141,
+              "dps": 169.2
+            }
+          },
+          {
+            "level": 70,
+            "delta": {
+              "base_damage": 143,
+              "dps": 171.6
+            }
+          },
+          {
+            "level": 71,
+            "delta": {
+              "base_damage": 145,
+              "dps": 174
+            }
+          },
+          {
+            "level": 72,
+            "delta": {
+              "base_damage": 147,
+              "dps": 176.4
+            }
+          },
+          {
+            "level": 73,
+            "delta": {
+              "base_damage": 149,
+              "dps": 178.8
+            }
+          },
+          {
+            "level": 74,
+            "delta": {
+              "base_damage": 151,
+              "dps": 181.2
+            }
+          },
+          {
+            "level": 75,
+            "delta": {
+              "base_damage": 153,
+              "dps": 183.6
+            }
+          },
+          {
+            "level": 76,
+            "delta": {
+              "base_damage": 155,
+              "dps": 186
+            }
+          },
+          {
+            "level": 77,
+            "delta": {
+              "base_damage": 157,
+              "dps": 188.4
+            }
+          },
+          {
+            "level": 78,
+            "delta": {
+              "base_damage": 159,
+              "dps": 190.8
+            }
+          },
+          {
+            "level": 79,
+            "delta": {
+              "base_damage": 161,
+              "dps": 193.2
+            }
+          },
+          {
+            "level": 80,
+            "delta": {
+              "base_damage": 163,
+              "dps": 195.6
+            }
+          },
+          {
+            "level": 81,
+            "delta": {
+              "base_damage": 165,
+              "dps": 198
+            }
+          },
+          {
+            "level": 82,
+            "delta": {
+              "base_damage": 167,
+              "dps": 200.4
+            }
+          },
+          {
+            "level": 83,
+            "delta": {
+              "base_damage": 169,
+              "dps": 202.8
+            }
+          },
+          {
+            "level": 84,
+            "delta": {
+              "base_damage": 171,
+              "dps": 205.2
+            }
+          },
+          {
+            "level": 85,
+            "delta": {
+              "base_damage": 173,
+              "dps": 207.6
+            }
+          },
+          {
+            "level": 86,
+            "delta": {
+              "base_damage": 175,
+              "dps": 210
+            }
+          },
+          {
+            "level": 87,
+            "delta": {
+              "base_damage": 177,
+              "dps": 212.4
+            }
+          },
+          {
+            "level": 88,
+            "delta": {
+              "base_damage": 179,
+              "dps": 214.8
+            }
+          },
+          {
+            "level": 89,
+            "delta": {
+              "base_damage": 181,
+              "dps": 217.2
+            }
+          },
+          {
+            "level": 90,
+            "delta": {
+              "base_damage": 183,
+              "dps": 219.6
+            }
+          },
+          {
+            "level": 91,
+            "delta": {
+              "base_damage": 185,
+              "dps": 222
+            }
+          },
+          {
+            "level": 92,
+            "delta": {
+              "base_damage": 187,
+              "dps": 224.4
+            }
+          },
+          {
+            "level": 93,
+            "delta": {
+              "base_damage": 189,
+              "dps": 226.8
+            }
+          },
+          {
+            "level": 94,
+            "delta": {
+              "base_damage": 191,
+              "dps": 229.2
+            }
+          },
+          {
+            "level": 95,
+            "delta": {
+              "base_damage": 193,
+              "dps": 231.6
+            }
+          },
+          {
+            "level": 96,
+            "delta": {
+              "base_damage": 195,
+              "dps": 234
+            }
+          },
+          {
+            "level": 97,
+            "delta": {
+              "base_damage": 197,
+              "dps": 236.4
+            }
+          },
+          {
+            "level": 98,
+            "delta": {
+              "base_damage": 199,
+              "dps": 238.8
+            }
+          },
+          {
+            "level": 99,
+            "delta": {
+              "base_damage": 201,
+              "dps": 241.2
+            }
+          },
+          {
+            "level": 100,
+            "delta": {
+              "base_damage": 203,
+              "dps": 243.6
+            }
+          }
+        ],
+        "expression": "base_damage(level) = 5 + damage_per_level*(level-1)",
+        "source_ref": "C:\\Users\\I will\\Documents\\legacy-idle\\docs\\patch_potential_allocation_system.md:Talent/Ability scaling"
+      },
+      "notes": ""
+    }
+  ],
+  "derived_systems": {
+    "dps_formula": {
+      "expression": "DPS = sum_over_abilities( (base_damage_level_1 + damage_per_level*(level-1)) * attack_speed )",
+      "inputs": [
+        "base_damage_level_1",
+        "damage_per_level",
+        "attack_speed",
+        "talent_mods",
+        "auto_cast_enabled"
+      ],
+      "source_ref": "C:\\Users\\I will\\Documents\\legacy-idle\\docs\\patch_potential_allocation_system.md:Ability get_dps and AbilityManager.get_total_dps: see docs and scripts"
+    },
+    "loop_timer_formula": {
+      "expression": "Timer = t_traverse + t_engage + base_t_clear + energy_drag; base_t_clear=(hp*n*omega)/DPS; energy_drag = EnergyManager.calculate_energy_drag(base_t_clear)",
+      "inputs": [
+        "t_traverse",
+        "t_engage",
+        "base_t_clear",
+        "energy_drag",
+        "talent_mods"
+      ],
+      "source_ref": "C:\\Users\\I will\\Documents\\legacy-idle\\scripts\\loop_system.gd:LoopSystem.calc_tick_time and EnergyManager.calculate_energy_drag: see files"
+    }
+  },
+  "baseline_state": {
+    "talents": {
+      "unarmed_strike": 0
+    },
+    "baseline_dps_components": [
+      {
+        "source": "AbilityManager basic_strike",
+        "dps": 6
+      }
+    ],
+    "baseline_timer_components": {
+      "t_traverse": 15,
+      "t_engage": 10,
+      "base_t_clear_formula": "(hp*n*omega)/DPS"
+    }
+  }
+}

@@ -1,0 +1,348 @@
+{
+  "version": "2.0",
+  "generated_at": "2026-01-12T00:00:00.000Z",
+  "extraction_source": "scripts/*.gd analysis",
+
+  "talents": {
+    "basic_strike": {
+      "display_name": "Basic Strike",
+      "category": "ability",
+      "max_level": 100,
+      "cost_formula": {
+        "type": "runescape_curve",
+        "description": "Level 1 costs 20 total progress, then RuneScape-style exponential curve",
+        "formula": "level_1: 20; level_n: 20 + sum(floor((i + 300 * 2^(i/7)) / 4) for i in 1..n-1)",
+        "costs_by_level": [
+          {"level": 1, "cumulative_progress": 20, "progress_for_level": 20},
+          {"level": 2, "cumulative_progress": 95, "progress_for_level": 75},
+          {"level": 3, "cumulative_progress": 172, "progress_for_level": 77},
+          {"level": 4, "cumulative_progress": 251, "progress_for_level": 79},
+          {"level": 5, "cumulative_progress": 332, "progress_for_level": 81},
+          {"level": 10, "cumulative_progress": 789, "progress_for_level": 97},
+          {"level": 20, "cumulative_progress": 2298, "progress_for_level": 137},
+          {"level": 30, "cumulative_progress": 5274, "progress_for_level": 193},
+          {"level": 40, "cumulative_progress": 10971, "progress_for_level": 273},
+          {"level": 50, "cumulative_progress": 21730, "progress_for_level": 385},
+          {"level": 60, "cumulative_progress": 41712, "progress_for_level": 543},
+          {"level": 70, "cumulative_progress": 78526, "progress_for_level": 766},
+          {"level": 80, "cumulative_progress": 145934, "progress_for_level": 1081},
+          {"level": 90, "cumulative_progress": 269065, "progress_for_level": 1526},
+          {"level": 99, "cumulative_progress": 470507, "progress_for_level": 2043},
+          {"level": 100, "cumulative_progress": 492685, "progress_for_level": 2154}
+        ],
+        "allocation_rate": "1 Potential allocated = 1 progress/second"
+      },
+      "effects": [
+        {
+          "stat": "dps_flat",
+          "per_level": 2.4,
+          "formula": "dps = (5 + 2*(level-1)) * attack_speed; attack_speed=1.2",
+          "base_value_at_level_0": 6.0,
+          "application_point": "base_t_clear",
+          "notes": "Code currently shows base_damage=5.0 fixed, but design doc specifies level scaling"
+        }
+      ],
+      "fixed_stats": {
+        "attack_speed": 1.2,
+        "energy_drain": 5.0
+      },
+      "prerequisites": [],
+      "tags": ["dps", "ability", "starter"]
+    },
+
+    "spirit": {
+      "display_name": "Spirit",
+      "category": "aspect",
+      "max_level": 100,
+      "cost_formula": {
+        "type": "runescape_curve",
+        "description": "Same formula as abilities - shared Talent base class",
+        "formula": "level_1: 20; level_n: 20 + sum(floor((i + 300 * 2^(i/7)) / 4) for i in 1..n-1)",
+        "allocation_rate": "1 Potential allocated = 1 progress/second"
+      },
+      "effects": [
+        {
+          "stat": "energy_capacity",
+          "per_level": 2.0,
+          "formula": "bonus_capacity = 2.0 * level",
+          "application_point": "energy_drag",
+          "notes": "Increases sustain_duration, reducing energy_drag"
+        },
+        {
+          "stat": "energy_regen_flat",
+          "per_level": 0.01,
+          "formula": "bonus_regen_flat = 0.01 * level",
+          "application_point": "energy_drag",
+          "notes": "Added to base_regen before percent multiplier"
+        },
+        {
+          "stat": "energy_regen_percent",
+          "per_level": 0.0025,
+          "formula": "bonus_regen_percent = 0.0025 * level (0.25% per level)",
+          "application_point": "energy_drag",
+          "notes": "Multiplicative with (base_regen + flat_bonus)"
+        }
+      ],
+      "prerequisites": [],
+      "tags": ["energy", "aspect", "starter"]
+    }
+  },
+
+  "atlas_nodes": {
+    "normal_packs_tree": {
+      "generator_id": "normal_packs",
+      "grid_dimensions": {"cols": 7, "rows": 13, "cell_size": 60},
+      "unlock_cost": {"type": "juicer", "amount": 1},
+      "nodes": {
+        "start": {
+          "position": {"col": 3, "row": 12},
+          "effect_type": "root",
+          "value": null,
+          "is_unlocked_by_default": true,
+          "display_name": "Normal Packs"
+        },
+        "burden_1": {
+          "position": {"col": 3, "row": 10},
+          "effect_type": "hp_base",
+          "value": 10.0,
+          "display_name": "HP +10",
+          "burden_impact": {
+            "hp_delta": 10.0,
+            "burden_multiplier_at_baseline": 1.25
+          }
+        },
+        "burden_2": {
+          "position": {"col": 3, "row": 8},
+          "effect_type": "pack_size",
+          "value": 1,
+          "display_name": "Pack +1",
+          "burden_impact": {
+            "pack_delta": 1,
+            "burden_multiplier_at_baseline": 1.333
+          }
+        },
+        "burden_major": {
+          "position": {"col": 3, "row": 6},
+          "effect_type": "hp_pack_major",
+          "value": {"hp": 30.0, "pack": 2},
+          "display_name": "HP +30 Pack +2",
+          "is_major": true,
+          "burden_impact": {
+            "hp_delta": 30.0,
+            "pack_delta": 2,
+            "burden_multiplier_at_baseline": 2.25
+          }
+        },
+        "burden_3": {
+          "position": {"col": 3, "row": 4},
+          "effect_type": "hp_base",
+          "value": 15.0,
+          "display_name": "HP +15",
+          "burden_impact": {
+            "hp_delta": 15.0,
+            "burden_multiplier_at_baseline": 1.375
+          }
+        },
+        "burden_4": {
+          "position": {"col": 3, "row": 2},
+          "effect_type": "pack_size",
+          "value": 1,
+          "display_name": "Pack +1",
+          "burden_impact": {
+            "pack_delta": 1,
+            "burden_multiplier_at_baseline": 1.333
+          }
+        },
+        "end": {
+          "position": {"col": 3, "row": 0},
+          "effect_type": "unlock_generator",
+          "value": "rare_packs",
+          "display_name": "Rare Packs",
+          "is_major": true
+        },
+        "chest_1": {
+          "position": {"col": 1, "row": 9},
+          "effect_type": "chest_chance",
+          "value": 0.10,
+          "display_name": "Chest +10%"
+        },
+        "chest_2": {
+          "position": {"col": 5, "row": 7},
+          "effect_type": "chest_chance",
+          "value": 0.10,
+          "display_name": "Chest +10%"
+        },
+        "chest_3": {
+          "position": {"col": 5, "row": 3},
+          "effect_type": "chest_chance",
+          "value": 0.10,
+          "display_name": "Chest +10%"
+        },
+        "chest_major": {
+          "position": {"col": 0, "row": 5},
+          "effect_type": "chest_chance",
+          "value": 0.20,
+          "display_name": "Chest +20%",
+          "is_major": true
+        },
+        "shrine_1": {
+          "position": {"col": 1, "row": 7},
+          "effect_type": "shrine_chance",
+          "value": 0.05,
+          "display_name": "Shrine +5%"
+        },
+        "shrine_2": {
+          "position": {"col": 1, "row": 3},
+          "effect_type": "shrine_chance",
+          "value": 0.10,
+          "display_name": "Shrine +10%"
+        },
+        "shrine_3": {
+          "position": {"col": 5, "row": 9},
+          "effect_type": "shrine_chance",
+          "value": 0.05,
+          "display_name": "Shrine +5%"
+        },
+        "shrine_major": {
+          "position": {"col": 6, "row": 5},
+          "effect_type": "shrine_chance",
+          "value": 0.15,
+          "display_name": "Shrine +15%",
+          "is_major": true
+        }
+      }
+    }
+  },
+
+  "stacking_rules": {
+    "dps_flat": {
+      "rule": "additive",
+      "description": "Sum of all ability DPS values",
+      "formula": "total_dps = sum(ability.get_dps() for ability if enabled)"
+    },
+    "energy_capacity": {
+      "rule": "additive",
+      "description": "Sum of all aspect capacity bonuses added to base",
+      "formula": "max_capacity = base_capacity + sum(aspect.get_total_energy_capacity())"
+    },
+    "energy_regen_flat": {
+      "rule": "additive_then_multiply",
+      "description": "Flat bonuses add to base, then percent applies multiplicatively",
+      "formula": "regen_rate = (base_regen + sum(flat_bonuses)) * (1.0 + sum(percent_bonuses))"
+    },
+    "energy_regen_percent": {
+      "rule": "additive",
+      "description": "Percent bonuses sum together before applying to base+flat",
+      "formula": "total_percent = sum(aspect.get_total_energy_regen_percent())"
+    },
+    "chest_chance": {
+      "rule": "additive",
+      "description": "Atlas node bonuses add to base chest chance",
+      "formula": "total_chest_chance = 0.25 + chest_chance_bonus",
+      "base_value": 0.25
+    },
+    "shrine_chance": {
+      "rule": "additive",
+      "description": "Atlas node bonuses add to base shrine chance",
+      "formula": "total_shrine_chance = 0.10 + shrine_chance_bonus",
+      "base_value": 0.10
+    },
+    "burden": {
+      "rule": "multiplicative",
+      "description": "HP ratio * pack size ratio",
+      "formula": "burden = (current_hp / original_hp) * (current_pack_size / original_pack_size)"
+    },
+    "reward_multiplier": {
+      "rule": "exponential",
+      "description": "Reward scales slightly faster than burden",
+      "formula": "rho = burden^1.15",
+      "exponent": 1.15
+    }
+  },
+
+  "caps": {
+    "talent_max_level": 100,
+    "dps_mult_max": null,
+    "timer_min": null,
+    "energy_regen_max": null,
+    "energy_capacity_max": null,
+    "chest_chance_max": null,
+    "shrine_chance_max": null
+  },
+
+  "base_constants": {
+    "loop_formula": {
+      "D_INTER": 150.0,
+      "V_BASE": 10.0,
+      "T_WINDUP": 10.0,
+      "P_BASE": 1.0,
+      "T_TRAVERSE": 15.0,
+      "T_ENGAGE": 10.0
+    },
+    "energy_system": {
+      "base_capacity": 30.0,
+      "base_regen": 2.0
+    },
+    "generators": {
+      "normal_packs": {
+        "original_hp_base": 40.0,
+        "original_pack_size": 3,
+        "omega": 1.0
+      },
+      "magic_packs": {
+        "original_hp_base": 60.0,
+        "original_pack_size": 4,
+        "omega": 1.5
+      }
+    }
+  },
+
+  "formulas": {
+    "t_tick": {
+      "expression": "T_tick = T_traverse + T_engage + T_clear",
+      "components": {
+        "T_traverse": "D_INTER / V_BASE = 150 / 10 = 15 seconds",
+        "T_engage": "T_WINDUP = 10 seconds",
+        "T_clear": "Base_T_clear + T_Drag"
+      }
+    },
+    "base_t_clear": {
+      "expression": "(HP_base * N_enemies * Omega) / DPS_raw",
+      "example": "(40 * 3 * 1.0) / 6.0 = 20 seconds"
+    },
+    "energy_drag": {
+      "expression": "IF regen >= drain: 0; ELSE: starved_time * (net_rate / regen)",
+      "components": {
+        "net_rate": "drain - regen",
+        "sustain_duration": "capacity / net_rate",
+        "starved_time": "max(0, base_t_clear - sustain_duration)"
+      },
+      "example": {
+        "capacity": 30,
+        "regen": 2,
+        "drain": 5,
+        "base_t_clear": 20,
+        "net_rate": 3,
+        "sustain_duration": 10,
+        "starved_time": 10,
+        "energy_drag": 15
+      }
+    },
+    "potential_per_loop": {
+      "expression": "P_BASE * rho",
+      "components": {
+        "P_BASE": 1.0,
+        "rho": "burden^1.15"
+      }
+    }
+  },
+
+  "discrepancies": [
+    {
+      "location": "ability.gd:get_base_damage()",
+      "issue": "Code returns fixed base_damage (5.0), but design docs specify level scaling: 5 + 2*(level-1)",
+      "severity": "medium",
+      "recommendation": "Implement level scaling in get_base_damage() method"
+    }
+  ]
+}

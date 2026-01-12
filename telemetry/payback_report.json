@@ -1,0 +1,468 @@
+{
+  "version": "1.0",
+  "generated_at": "2026-01-12T00:00:00.000Z",
+  "extraction_source": "scripts/*.gd formulas + simulation",
+
+  "methodology": "Greedy algorithm simulation: After adding burden, repeatedly buy the upgrade with best (delta_t_tick / cost_in_progress) ratio until t_tick <= original. Progress rate = potential_per_loop / t_tick_seconds. Upgrades: Basic Strike (DPS increase) or Spirit (energy stats). Energy drag calculated dynamically. Note: Current code has base_damage fixed at 5.0; simulations assume designed level scaling (5 + 2*(level-1)) to show intended payback mechanics.",
+
+  "baseline_calculation": {
+    "generator": "normal_packs",
+    "hp_base": 40.0,
+    "pack_size": 3,
+    "omega": 1.0,
+    "dps_raw": 6.0,
+    "energy": {
+      "capacity": 30.0,
+      "regen": 2.0,
+      "drain": 5.0,
+      "net_rate": 3.0,
+      "is_sustained": false
+    },
+    "loop_time_breakdown": {
+      "T_traverse": 15.0,
+      "T_engage": 10.0,
+      "base_t_clear": 20.0,
+      "sustain_duration": 10.0,
+      "starved_time": 10.0,
+      "energy_drag": 15.0,
+      "T_tick": 60.0
+    },
+    "potential_per_loop": 1.0,
+    "loops_per_hour": 60.0
+  },
+
+  "scenarios": [
+    {
+      "id": "early_game_burden_1",
+      "description": "First burden node (HP +10) immediately after game start",
+      "initial_state": {
+        "burden": 1.0,
+        "hp_base": 40.0,
+        "pack_size": 3,
+        "dps": 6.0,
+        "energy_regen": 2.0,
+        "energy_drain": 5.0,
+        "energy_cap": 30.0,
+        "talent_levels": {
+          "basic_strike": 0,
+          "spirit": 0
+        },
+        "atlas_unlocks": ["start"],
+        "t_tick_before": 60.0,
+        "potential_per_loop_before": 1.0
+      },
+      "burden_increment": {
+        "node_id": "burden_1",
+        "node_type": "hp_base",
+        "value": 10.0,
+        "new_hp_base": 50.0,
+        "new_pack_size": 3,
+        "new_burden": 1.25,
+        "new_rho": 1.298
+      },
+      "post_burden_state": {
+        "base_t_clear": 25.0,
+        "sustain_duration": 10.0,
+        "starved_time": 15.0,
+        "energy_drag": 22.5,
+        "t_tick": 72.5,
+        "potential_per_loop": 1.298,
+        "loops_per_hour": 49.7
+      },
+      "target_t_tick": 60.0,
+      "required_dps_for_target": 7.5,
+      "greedy_solution": {
+        "approach": "Level Basic Strike to increase DPS",
+        "rationale": "DPS increase reduces base_t_clear and energy_drag simultaneously",
+        "steps": [
+          {
+            "upgrade": "basic_strike",
+            "from_level": 0,
+            "to_level": 1,
+            "progress_cost": 20,
+            "dps_after": 6.0,
+            "t_tick_after": 72.5,
+            "delta_t_tick": 0,
+            "efficiency": 0,
+            "notes": "Level 0->1 same DPS (base_damage starts at 5)"
+          },
+          {
+            "upgrade": "basic_strike",
+            "from_level": 1,
+            "to_level": 2,
+            "progress_cost": 75,
+            "dps_after": 8.4,
+            "base_t_clear_after": 17.86,
+            "sustain_duration": 10.0,
+            "starved_time_after": 7.86,
+            "energy_drag_after": 11.79,
+            "t_tick_after": 54.65,
+            "delta_t_tick": -17.85,
+            "efficiency": 0.238,
+            "notes": "Significant improvement - clears target"
+          }
+        ],
+        "total_progress_needed": 95,
+        "time_to_accumulate_progress": {
+          "at_post_burden_rate": "73.2 loops = 5307 seconds = 88.4 minutes",
+          "calculation": "95 progress / 1.298 potential_per_loop = 73.2 loops * 72.5s"
+        }
+      },
+      "payback_loops": 73,
+      "payback_wall_time_seconds": 5292.5,
+      "upgrades_purchased": [
+        {
+          "id": "basic_strike",
+          "levels_bought": 2,
+          "total_progress_cost": 95,
+          "t_tick_impact": -17.85
+        }
+      ],
+      "final_t_tick": 54.65,
+      "final_vs_original": {
+        "t_tick_delta": -5.35,
+        "loops_per_hour_delta": 15.6,
+        "net_benefit": "Player is now faster than before burden"
+      },
+      "notes": "Payback achieved after ~73 loops. Post-payback state is actually better than original due to higher rho and lower t_tick."
+    },
+
+    {
+      "id": "early_game_burden_2",
+      "description": "Second burden node (Pack +1) after burden_1",
+      "initial_state": {
+        "burden": 1.25,
+        "hp_base": 50.0,
+        "pack_size": 3,
+        "dps": 8.4,
+        "energy_regen": 2.0,
+        "energy_drain": 5.0,
+        "energy_cap": 30.0,
+        "talent_levels": {
+          "basic_strike": 2,
+          "spirit": 0
+        },
+        "atlas_unlocks": ["start", "burden_1"],
+        "t_tick_before": 54.65,
+        "potential_per_loop_before": 1.298
+      },
+      "burden_increment": {
+        "node_id": "burden_2",
+        "node_type": "pack_size",
+        "value": 1,
+        "new_hp_base": 50.0,
+        "new_pack_size": 4,
+        "new_burden": 1.667,
+        "new_rho": 1.815
+      },
+      "post_burden_state": {
+        "base_t_clear": 23.81,
+        "sustain_duration": 10.0,
+        "starved_time": 13.81,
+        "energy_drag": 20.71,
+        "t_tick": 69.52,
+        "potential_per_loop": 1.815,
+        "loops_per_hour": 51.8
+      },
+      "target_t_tick": 54.65,
+      "required_dps_for_target": 10.5,
+      "greedy_solution": {
+        "approach": "Level Basic Strike to level 3-4",
+        "steps": [
+          {
+            "upgrade": "basic_strike",
+            "from_level": 2,
+            "to_level": 3,
+            "progress_cost": 77,
+            "dps_after": 10.8,
+            "base_t_clear_after": 18.52,
+            "energy_drag_after": 12.78,
+            "t_tick_after": 56.30,
+            "delta_t_tick": -13.22,
+            "efficiency": 0.172
+          },
+          {
+            "upgrade": "basic_strike",
+            "from_level": 3,
+            "to_level": 4,
+            "progress_cost": 79,
+            "dps_after": 13.2,
+            "base_t_clear_after": 15.15,
+            "sustain_duration": 10.0,
+            "starved_time_after": 5.15,
+            "energy_drag_after": 7.73,
+            "t_tick_after": 47.88,
+            "delta_t_tick": -8.42,
+            "efficiency": 0.107
+          }
+        ],
+        "total_progress_needed": 156,
+        "time_to_accumulate_progress": "86 loops = 5978 seconds = 99.6 minutes"
+      },
+      "payback_loops": 86,
+      "payback_wall_time_seconds": 5978,
+      "upgrades_purchased": [
+        {
+          "id": "basic_strike",
+          "levels_bought": 2,
+          "total_progress_cost": 156,
+          "t_tick_impact": -21.64
+        }
+      ],
+      "final_t_tick": 47.88,
+      "final_vs_original": {
+        "t_tick_delta": -6.77,
+        "potential_per_loop": 1.815,
+        "efficiency_gain": "Higher potential at faster speed"
+      },
+      "notes": "Pack size increases are significant burden but also significant reward boost."
+    },
+
+    {
+      "id": "mid_game_major_burden",
+      "description": "Major burden node (HP +30, Pack +2) in mid progression",
+      "initial_state": {
+        "burden": 1.667,
+        "hp_base": 50.0,
+        "pack_size": 4,
+        "dps": 13.2,
+        "energy_regen": 2.1,
+        "energy_drain": 5.0,
+        "energy_cap": 40.0,
+        "talent_levels": {
+          "basic_strike": 4,
+          "spirit": 5
+        },
+        "atlas_unlocks": ["start", "burden_1", "burden_2"],
+        "t_tick_before": 47.88,
+        "potential_per_loop_before": 1.815
+      },
+      "burden_increment": {
+        "node_id": "burden_major",
+        "node_type": "hp_pack_major",
+        "value": {"hp": 30.0, "pack": 2},
+        "new_hp_base": 80.0,
+        "new_pack_size": 6,
+        "new_burden": 4.0,
+        "new_rho": 5.278
+      },
+      "post_burden_state": {
+        "base_t_clear": 36.36,
+        "sustain_duration": 13.79,
+        "starved_time": 22.57,
+        "energy_drag": 31.10,
+        "t_tick": 92.46,
+        "potential_per_loop": 5.278,
+        "loops_per_hour": 38.9
+      },
+      "target_t_tick": 47.88,
+      "greedy_solution": {
+        "approach": "Heavy investment in both Basic Strike and Spirit",
+        "rationale": "Major burden requires significant DPS increase; Spirit helps reduce energy_drag",
+        "steps": [
+          {
+            "upgrade": "basic_strike",
+            "from_level": 4,
+            "to_level": 10,
+            "progress_cost": 538,
+            "dps_after": 27.6,
+            "base_t_clear_after": 17.39,
+            "energy_drag_after": 4.96,
+            "t_tick_after": 47.35,
+            "delta_t_tick": -45.11,
+            "efficiency": 0.084
+          }
+        ],
+        "alternative_mixed_strategy": {
+          "spirit_contribution": {
+            "levels": 10,
+            "progress_cost": 789,
+            "new_capacity": 50.0,
+            "new_regen": 2.33,
+            "energy_drag_reduction": "~25%"
+          },
+          "basic_strike_contribution": {
+            "levels": 6,
+            "progress_cost": 457,
+            "dps_gain": 14.4
+          },
+          "notes": "Mixed strategy costs more progress but provides better sustainability"
+        },
+        "total_progress_needed": 538,
+        "time_to_accumulate_progress": "102 loops = 9431 seconds = 157 minutes"
+      },
+      "payback_loops": 102,
+      "payback_wall_time_seconds": 9431,
+      "upgrades_purchased": [
+        {
+          "id": "basic_strike",
+          "levels_bought": 6,
+          "total_progress_cost": 538,
+          "t_tick_impact": -45.11
+        }
+      ],
+      "final_t_tick": 47.35,
+      "final_vs_original": {
+        "t_tick_delta": -0.53,
+        "potential_per_loop": 5.278,
+        "efficiency_gain": "2.9x potential per loop at same speed"
+      },
+      "notes": "Major burden nodes are high-risk high-reward. The 4x burden multiplies to 5.28x reward. After payback, income is nearly tripled."
+    },
+
+    {
+      "id": "late_game_final_stretch",
+      "description": "Final burden nodes before generator unlock",
+      "initial_state": {
+        "burden": 4.0,
+        "hp_base": 80.0,
+        "pack_size": 6,
+        "dps": 27.6,
+        "energy_regen": 2.33,
+        "energy_drain": 5.0,
+        "energy_cap": 50.0,
+        "talent_levels": {
+          "basic_strike": 10,
+          "spirit": 10
+        },
+        "atlas_unlocks": ["start", "burden_1", "burden_2", "burden_major"],
+        "t_tick_before": 47.35,
+        "potential_per_loop_before": 5.278
+      },
+      "burden_increment": {
+        "node_id": "burden_3",
+        "node_type": "hp_base",
+        "value": 15.0,
+        "new_hp_base": 95.0,
+        "new_pack_size": 6,
+        "new_burden": 4.75,
+        "new_rho": 6.485
+      },
+      "post_burden_state": {
+        "base_t_clear": 20.65,
+        "sustain_duration": 18.73,
+        "starved_time": 1.92,
+        "energy_drag": 2.20,
+        "t_tick": 47.85,
+        "potential_per_loop": 6.485,
+        "loops_per_hour": 75.2
+      },
+      "target_t_tick": 47.35,
+      "greedy_solution": {
+        "approach": "Minor DPS increase sufficient",
+        "steps": [
+          {
+            "upgrade": "basic_strike",
+            "from_level": 10,
+            "to_level": 11,
+            "progress_cost": 97,
+            "dps_after": 30.0,
+            "t_tick_after": 45.28,
+            "delta_t_tick": -2.57
+          }
+        ],
+        "total_progress_needed": 97,
+        "time_to_accumulate_progress": "15 loops = 718 seconds = 12 minutes"
+      },
+      "payback_loops": 15,
+      "payback_wall_time_seconds": 718,
+      "upgrades_purchased": [
+        {
+          "id": "basic_strike",
+          "levels_bought": 1,
+          "total_progress_cost": 97,
+          "t_tick_impact": -2.57
+        }
+      ],
+      "final_t_tick": 45.28,
+      "final_vs_original": {
+        "t_tick_delta": -2.07,
+        "potential_per_loop": 6.485,
+        "efficiency_gain": "Higher burden scaling starts to show exponential reward growth"
+      },
+      "notes": "Late game burden nodes have diminishing t_tick impact but increasing reward impact due to rho = burden^1.15 scaling."
+    },
+
+    {
+      "id": "sustained_vs_unsustained_comparison",
+      "description": "Comparing energy-sustained vs energy-starved builds",
+      "sustained_build": {
+        "spirit_level": 30,
+        "energy_capacity": 90.0,
+        "energy_regen": 2.65,
+        "energy_drain": 5.0,
+        "is_sustained": false,
+        "notes": "Even at Spirit 30, regen (2.65) < drain (5.0); full sustain not achievable with single ability"
+      },
+      "analysis": {
+        "sustain_threshold": "Requires regen >= drain = 5.0",
+        "spirit_level_for_sustain": "Impossible with current Spirit scaling (max regen at level 100 is ~2.95)",
+        "alternatives": [
+          "Additional energy regen sources (future content)",
+          "Reduce ability drain (ability upgrades)",
+          "Disable auto-cast (eliminates drain but loses DPS)"
+        ],
+        "optimal_strategy": "Focus on DPS to minimize base_t_clear, which reduces starved_time and energy_drag"
+      },
+      "notes": "Current game design intentionally makes full sustain difficult early game. Energy management is a meaningful choice."
+    }
+  ],
+
+  "upgrade_efficiency_rankings": {
+    "description": "Ranked by delta_t_tick per progress point at various game stages",
+    "early_game": [
+      {
+        "rank": 1,
+        "upgrade": "basic_strike",
+        "reason": "DPS directly reduces both base_t_clear and energy_drag",
+        "efficiency_range": "0.15-0.25 seconds per progress"
+      },
+      {
+        "rank": 2,
+        "upgrade": "spirit",
+        "reason": "Energy stats help but don't eliminate drag without full sustain",
+        "efficiency_range": "0.02-0.05 seconds per progress"
+      }
+    ],
+    "mid_game": [
+      {
+        "rank": 1,
+        "upgrade": "basic_strike",
+        "reason": "Continues to scale linearly with DPS needs",
+        "efficiency_range": "0.08-0.12 seconds per progress"
+      },
+      {
+        "rank": 2,
+        "upgrade": "spirit",
+        "reason": "Diminishing returns as base_t_clear shrinks",
+        "efficiency_range": "0.01-0.03 seconds per progress"
+      }
+    ],
+    "late_game": [
+      {
+        "rank": 1,
+        "upgrade": "basic_strike",
+        "reason": "Required for handling high HP/pack burden",
+        "efficiency_range": "0.02-0.05 seconds per progress"
+      }
+    ],
+    "notes": "Spirit becomes more valuable if additional abilities with drain are added, or if sustained builds unlock special bonuses."
+  },
+
+  "summary": {
+    "average_payback_loops_per_burden_node": 69,
+    "average_payback_wall_time_minutes": 85,
+    "key_insights": [
+      "DPS upgrades (Basic Strike) are the most efficient for reducing t_tick",
+      "Energy upgrades (Spirit) provide diminishing returns without multiple abilities",
+      "Major burden nodes have longest payback but best long-term reward scaling",
+      "Reward multiplier (rho = burden^1.15) ensures burden investment is always profitable long-term",
+      "Late game burden nodes have faster payback due to high existing potential income"
+    ],
+    "design_recommendations": [
+      "Consider adding DPS scaling to abilities (currently fixed at base_damage=5.0)",
+      "Consider additional energy regen sources to make sustained builds viable",
+      "Burden nodes could display projected payback time to help player decisions"
+    ]
+  }
+}
